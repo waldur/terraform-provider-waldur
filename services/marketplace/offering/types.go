@@ -656,6 +656,8 @@ type MarketplaceOfferingPluginOptionsResponse struct {
 
 	LbaasEnabled *bool `json:"lbaas_enabled,omitempty" tfsdk:"lbaas_enabled"`
 
+	LimitDecreasePolicy *string `json:"limit_decrease_policy,omitempty" tfsdk:"limit_decrease_policy"`
+
 	LoginShell *string `json:"login_shell,omitempty" tfsdk:"login_shell"`
 
 	ManagedRancherLoadBalancerDataVolumeSizeGb *int64 `json:"managed_rancher_load_balancer_data_volume_size_gb,omitempty" tfsdk:"managed_rancher_load_balancer_data_volume_size_gb"`

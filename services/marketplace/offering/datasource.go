@@ -808,6 +808,8 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 						Computed: true, MarkdownDescription: "If set, it will be used as a latest date for resource termination. Format: YYYY-MM-DD"},
 					"lbaas_enabled": schema.BoolAttribute{
 						Computed: true, MarkdownDescription: "If True, Octavia LBaaS (load balancers) is intended to be available for tenants from this offering."},
+					"limit_decrease_policy": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "What lowering a prepaid limit outside a renewal does with the value already paid for the rest of the term: 'credit' (the difference is credited for the months left, default) or 'stretch_paid_term' (nothing is credited and the end date moves out: the days left x the old limit / the new limit, from the day the new limits apply, at most by the components' maximum renewal duration). Staff only."},
 					"login_shell": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Login shell assigned to GLAuth/LDAP accounts."},
 					"managed_rancher_load_balancer_data_volume_size_gb": schema.Int64Attribute{

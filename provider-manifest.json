@@ -2342,6 +2342,13 @@
               "computed": true
             },
             {
+              "name": "limit_decrease_policy",
+              "type": "types.String",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
               "name": "login_shell",
               "type": "types.String",
               "required": false,
