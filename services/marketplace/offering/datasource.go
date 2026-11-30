@@ -1232,6 +1232,35 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 			},
 			"state": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "State"},
+			"supplier_details": schema.SingleNestedAttribute{
+				Attributes: map[string]schema.Attribute{
+					"address": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Address"},
+					"city": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "City"},
+					"contact_details": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Contact Details"},
+					"country": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Country"},
+					"email": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Email"},
+					"house_nr": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "House Nr"},
+					"name": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Name"},
+					"phone_number": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Phone Number"},
+					"postal": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Postal"},
+					"registration_code": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Company registration number"},
+					"street": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Street"},
+					"vat_code": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "VAT number"},
+				},
+				Computed: true, MarkdownDescription: "The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.",
+			},
 			"tags": schema.SetNestedAttribute{
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{

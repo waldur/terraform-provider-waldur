@@ -352,7 +352,7 @@ Read-Only:
 - `issue` (Attributes) Issue (see [below for nested schema](#nestedatt--order_in_progress--issue))
 - `limits` (Map of Number) Limits
 - `marketplace_resource_uuid` (String) Marketplace Resource Uuid
-- `new_cost_estimate` (String) New Cost Estimate
+- `new_cost_estimate` (String) Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.
 - `new_plan_billing_mode` (String) New Plan Billing Mode
 - `new_plan_name` (String) New Plan Name
 - `new_plan_uuid` (String) New Plan Uuid
@@ -365,7 +365,7 @@ Read-Only:
 - `offering_thumbnail` (String) Offering Thumbnail
 - `offering_type` (String) Offering Type
 - `offering_uuid` (String) Offering Uuid
-- `old_cost_estimate` (Number) Cost estimate for the old limits, snapshotted when the order was created.
+- `old_cost_estimate` (Number) Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.
 - `old_plan_billing_mode` (String) Old Plan Billing Mode
 - `old_plan_name` (String) Old Plan Name
 - `old_plan_uuid` (String) Old Plan Uuid

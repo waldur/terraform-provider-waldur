@@ -146,6 +146,8 @@ type MarketplaceOfferingResponse struct {
 
 	State *string `json:"state,omitempty" tfsdk:"state"`
 
+	SupplierDetails *MarketplaceOfferingSupplierDetailsResponse `json:"supplier_details,omitempty" tfsdk:"supplier_details"`
+
 	Tags *[]common.NestedTag `json:"tags,omitempty" tfsdk:"tags"`
 
 	Thumbnail *string `json:"thumbnail,omitempty" tfsdk:"thumbnail"`
@@ -918,6 +920,32 @@ type MarketplaceOfferingSoftwareCatalogsPartitionResponse struct {
 	Qos *string `json:"qos,omitempty" tfsdk:"qos"`
 
 	Uuid *string `json:"uuid,omitempty" tfsdk:"uuid"`
+}
+
+type MarketplaceOfferingSupplierDetailsResponse struct {
+	Address *string `json:"address,omitempty" tfsdk:"address"`
+
+	City *string `json:"city,omitempty" tfsdk:"city"`
+
+	ContactDetails *string `json:"contact_details,omitempty" tfsdk:"contact_details"`
+
+	Country *string `json:"country,omitempty" tfsdk:"country"`
+
+	Email *string `json:"email,omitempty" tfsdk:"email"`
+
+	HouseNr *string `json:"house_nr,omitempty" tfsdk:"house_nr"`
+
+	Name *string `json:"name,omitempty" tfsdk:"name"`
+
+	PhoneNumber *string `json:"phone_number,omitempty" tfsdk:"phone_number"`
+
+	Postal *string `json:"postal,omitempty" tfsdk:"postal"`
+
+	RegistrationCode *string `json:"registration_code,omitempty" tfsdk:"registration_code"`
+
+	Street *string `json:"street,omitempty" tfsdk:"street"`
+
+	VatCode *string `json:"vat_code,omitempty" tfsdk:"vat_code"`
 }
 
 type MarketplaceOfferingTagsResponse struct {

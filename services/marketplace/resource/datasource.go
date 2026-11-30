@@ -479,7 +479,7 @@ func (d *MarketplaceResourceDataSource) Schema(ctx context.Context, req datasour
 					"marketplace_resource_uuid": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Marketplace Resource Uuid"},
 					"new_cost_estimate": schema.StringAttribute{
-						Computed: true, MarkdownDescription: "New Cost Estimate",
+						Computed: true, MarkdownDescription: "Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.",
 						Validators: []validator.String{
 							stringvalidator.RegexMatches(regexp.MustCompile(`^-?\d{0,12}(?:\.\d{0,10})?$`), ""),
 						}},
@@ -509,7 +509,7 @@ func (d *MarketplaceResourceDataSource) Schema(ctx context.Context, req datasour
 					"offering_uuid": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Offering Uuid"},
 					"old_cost_estimate": schema.Float64Attribute{
-						Computed: true, MarkdownDescription: "Cost estimate for the old limits, snapshotted when the order was created."},
+						Computed: true, MarkdownDescription: "Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges."},
 					"old_plan_billing_mode": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Old Plan Billing Mode"},
 					"old_plan_name": schema.StringAttribute{

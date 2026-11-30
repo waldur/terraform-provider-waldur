@@ -1167,7 +1167,7 @@ func (r *MarketplaceResourceResource) Schema(ctx context.Context, req resource.S
 						PlanModifiers: []planmodifier.String{
 
 							stringplanmodifier.UseStateForUnknown(),
-						}, MarkdownDescription: "New Cost Estimate",
+						}, MarkdownDescription: "Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.",
 						Validators: []validator.String{
 							stringvalidator.RegexMatches(regexp.MustCompile(`^-?\d{0,12}(?:\.\d{0,10})?$`), ""),
 						}},
@@ -1250,7 +1250,7 @@ func (r *MarketplaceResourceResource) Schema(ctx context.Context, req resource.S
 						PlanModifiers: []planmodifier.Float64{
 
 							float64planmodifier.UseStateForUnknown(),
-						}, MarkdownDescription: "Cost estimate for the old limits, snapshotted when the order was created."},
+						}, MarkdownDescription: "Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges."},
 					"old_plan_billing_mode": schema.StringAttribute{
 						Computed: true,
 						PlanModifiers: []planmodifier.String{

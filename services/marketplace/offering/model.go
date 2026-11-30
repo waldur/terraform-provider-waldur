@@ -309,6 +309,7 @@ type MarketplaceOfferingModel struct {
 	Slug                       types.String `tfsdk:"slug"`
 	SoftwareCatalogs           types.List   `tfsdk:"software_catalogs"`
 	State                      types.String `tfsdk:"state"`
+	SupplierDetails            types.Object `tfsdk:"supplier_details"`
 	Tags                       types.Set    `tfsdk:"tags"`
 	Thumbnail                  types.String `tfsdk:"thumbnail"`
 	TotalCost                  types.Int64  `tfsdk:"total_cost"`
@@ -1308,6 +1309,40 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 	}
 
 	model.State = common.StringPointerValue(apiResp.State)
+
+	if apiResp.SupplierDetails != nil {
+		valSupplierDetails, diagsSupplierDetails := types.ObjectValueFrom(ctx, types.ObjectType{AttrTypes: map[string]attr.Type{
+			"address":           types.StringType,
+			"city":              types.StringType,
+			"contact_details":   types.StringType,
+			"country":           types.StringType,
+			"email":             types.StringType,
+			"house_nr":          types.StringType,
+			"name":              types.StringType,
+			"phone_number":      types.StringType,
+			"postal":            types.StringType,
+			"registration_code": types.StringType,
+			"street":            types.StringType,
+			"vat_code":          types.StringType,
+		}}.AttrTypes, *apiResp.SupplierDetails)
+		diags.Append(diagsSupplierDetails...)
+		model.SupplierDetails = valSupplierDetails
+	} else {
+		model.SupplierDetails = types.ObjectNull(types.ObjectType{AttrTypes: map[string]attr.Type{
+			"address":           types.StringType,
+			"city":              types.StringType,
+			"contact_details":   types.StringType,
+			"country":           types.StringType,
+			"email":             types.StringType,
+			"house_nr":          types.StringType,
+			"name":              types.StringType,
+			"phone_number":      types.StringType,
+			"postal":            types.StringType,
+			"registration_code": types.StringType,
+			"street":            types.StringType,
+			"vat_code":          types.StringType,
+		}}.AttrTypes)
+	}
 
 	if apiResp.Tags != nil {
 		valTags, diagsTags := types.SetValueFrom(ctx, types.ObjectType{AttrTypes: map[string]attr.Type{

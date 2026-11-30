@@ -4,6 +4,12 @@
 
 ### Added
 
+- `marketplace_offering`: new attribute `supplier_details`
+
+## 2026-11-30
+
+### Added
+
 - `marketplace_offering`: new attribute `plugin_options.limit_decrease_policy`
 
 ## 2026-11-30

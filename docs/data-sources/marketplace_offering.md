@@ -90,6 +90,7 @@ Marketplace Offering data source - lookup by name or UUID
 - `slug` (String) URL-friendly identifier. Only editable by staff users.
 - `software_catalogs` (Attributes List) Software Catalogs (see [below for nested schema](#nestedatt--software_catalogs))
 - `state` (String) State
+- `supplier_details` (Attributes) The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors. (see [below for nested schema](#nestedatt--supplier_details))
 - `tags` (Attributes Set) Tags (see [below for nested schema](#nestedatt--tags))
 - `thumbnail` (String) Thumbnail
 - `total_cost` (Number) Total Cost
@@ -700,6 +701,25 @@ Read-Only:
 - `qos` (String) Quality of Service (QOS) name
 - `uuid` (String) Uuid
 
+
+
+<a id="nestedatt--supplier_details"></a>
+### Nested Schema for `supplier_details`
+
+Read-Only:
+
+- `address` (String) Address
+- `city` (String) City
+- `contact_details` (String) Contact Details
+- `country` (String) Country
+- `email` (String) Email
+- `house_nr` (String) House Nr
+- `name` (String) Name
+- `phone_number` (String) Phone Number
+- `postal` (String) Postal
+- `registration_code` (String) Company registration number
+- `street` (String) Street
+- `vat_code` (String) VAT number
 
 
 <a id="nestedatt--tags"></a>
