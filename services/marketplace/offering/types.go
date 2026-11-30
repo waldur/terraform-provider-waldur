@@ -642,6 +642,8 @@ type MarketplaceOfferingPluginOptionsResponse struct {
 
 	HomedirPrefix *string `json:"homedir_prefix,omitempty" tfsdk:"homedir_prefix"`
 
+	IncludePurchaseOrdersInOperatorReport *bool `json:"include_purchase_orders_in_operator_report,omitempty" tfsdk:"include_purchase_orders_in_operator_report"`
+
 	InstanceMetrics *[]string `json:"instance_metrics,omitempty" tfsdk:"instance_metrics"`
 
 	InstanceMetricsEnabled *bool `json:"instance_metrics_enabled,omitempty" tfsdk:"instance_metrics_enabled"`

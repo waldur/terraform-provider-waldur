@@ -2293,6 +2293,13 @@
               "computed": true
             },
             {
+              "name": "include_purchase_orders_in_operator_report",
+              "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
               "name": "instance_metrics",
               "type": "types.List\u003cstring\u003e",
               "required": false,

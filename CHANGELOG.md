@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30
+
+### Added
+
+- `marketplace_offering`: new attribute `plugin_options.include_purchase_orders_in_operator_report`
+
 ## 2026-11-27
 
 ### Added

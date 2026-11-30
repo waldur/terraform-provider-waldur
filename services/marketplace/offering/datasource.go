@@ -789,6 +789,8 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 						Computed: true, MarkdownDescription: "Defines if backend_id should be shown more prominently by the UI"},
 					"homedir_prefix": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Prefix of each account's home directory; the username follows."},
+					"include_purchase_orders_in_operator_report": schema.BoolAttribute{
+						Computed: true, MarkdownDescription: "If set to True, the weekly operator report lists this offering's orders with a purchase order and attaches the documents. Only staff can change this option."},
 					"instance_metrics": schema.ListAttribute{
 						ElementType: types.StringType,
 						Computed:    true, MarkdownDescription: "Instance and volume metrics shown to projects; empty shows all of them."},

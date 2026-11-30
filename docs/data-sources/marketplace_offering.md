@@ -518,6 +518,7 @@ Read-Only:
 - `hide_api_keys_tab` (Boolean) Hide the API keys tab on resources of this offering.
 - `highlight_backend_id_display` (Boolean) Defines if backend_id should be shown more prominently by the UI
 - `homedir_prefix` (String) Prefix of each account's home directory; the username follows.
+- `include_purchase_orders_in_operator_report` (Boolean) If set to True, the weekly operator report lists this offering's orders with a purchase order and attaches the documents. Only staff can change this option.
 - `instance_metrics` (List of String) Instance and volume metrics shown to projects; empty shows all of them.
 - `instance_metrics_enabled` (Boolean) Collect custom metrics of the instances in tenants of this offering and show them to their projects.
 - `instance_metrics_poll_interval_minutes` (Number) Minutes between custom metrics polls of each instance in tenants of this offering (default: 360).
