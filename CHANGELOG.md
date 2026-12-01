@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01
+
+### Added
+
+- `marketplace_offering`: new attribute `plugin_options.is_order_start_date_required`
+
 ## 2026-11-30
 
 ### Added

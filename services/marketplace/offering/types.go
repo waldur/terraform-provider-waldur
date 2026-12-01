@@ -652,6 +652,8 @@ type MarketplaceOfferingPluginOptionsResponse struct {
 
 	InstanceMetricsPollIntervalMinutes *int64 `json:"instance_metrics_poll_interval_minutes,omitempty" tfsdk:"instance_metrics_poll_interval_minutes"`
 
+	IsOrderStartDateRequired *bool `json:"is_order_start_date_required,omitempty" tfsdk:"is_order_start_date_required"`
+
 	IsResourceTerminationDateRequired *bool `json:"is_resource_termination_date_required,omitempty" tfsdk:"is_resource_termination_date_required"`
 
 	LatestDateForResourceTermination *string `json:"latest_date_for_resource_termination,omitempty" tfsdk:"latest_date_for_resource_termination"`

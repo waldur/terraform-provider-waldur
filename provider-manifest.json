@@ -2321,6 +2321,13 @@
               "computed": true
             },
             {
+              "name": "is_order_start_date_required",
+              "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
               "name": "is_resource_termination_date_required",
               "type": "types.Bool",
               "required": false,

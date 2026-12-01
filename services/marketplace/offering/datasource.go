@@ -802,6 +802,8 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 							int64validator.AtLeast(5),
 							int64validator.AtMost(1440),
 						}},
+					"is_order_start_date_required": schema.BoolAttribute{
+						Computed: true, MarkdownDescription: "If set to True, orders for new resources must carry a start date. Takes effect only when ENABLE_ORDER_START_DATE is enabled."},
 					"is_resource_termination_date_required": schema.BoolAttribute{
 						Computed: true, MarkdownDescription: "If set to True, resource termination date is required"},
 					"latest_date_for_resource_termination": schema.StringAttribute{

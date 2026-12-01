@@ -523,6 +523,7 @@ Read-Only:
 - `instance_metrics` (List of String) Instance and volume metrics shown to projects; empty shows all of them.
 - `instance_metrics_enabled` (Boolean) Collect custom metrics of the instances in tenants of this offering and show them to their projects.
 - `instance_metrics_poll_interval_minutes` (Number) Minutes between custom metrics polls of each instance in tenants of this offering (default: 360).
+- `is_order_start_date_required` (Boolean) If set to True, orders for new resources must carry a start date. Takes effect only when ENABLE_ORDER_START_DATE is enabled.
 - `is_resource_termination_date_required` (Boolean) If set to True, resource termination date is required
 - `latest_date_for_resource_termination` (String) If set, it will be used as a latest date for resource termination. Format: YYYY-MM-DD
 - `lbaas_enabled` (Boolean) If True, Octavia LBaaS (load balancers) is intended to be available for tenants from this offering.
