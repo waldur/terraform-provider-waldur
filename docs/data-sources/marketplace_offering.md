@@ -587,6 +587,7 @@ Read-Only:
 - `storage_mode` (String) Storage mode for OpenStack offering
 - `supports_downscaling` (Boolean) If set to True, it will be possible to downscale resources
 - `supports_pausing` (Boolean) If set to True, it will be possible to pause resources
+- `ticket_description_format` (String) How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.
 - `uid_source` (String) Where each offering user's UID comes from: allocated from the POSIX ID pool (default), or taken from the user's uid_number attribute (e.g. an OIDC claim). Pair 'user_attribute' with a GID-only pool to avoid UID collisions.
 - `unique_resource_per_attribute` (String) Attribute name to enforce uniqueness per value. E.g., 'storage_data_type' ensures only one resource per storage type per project.
 - `usage_poll_interval_minutes` (Number) Interval in minutes between usage polling for this offering (default: 60)

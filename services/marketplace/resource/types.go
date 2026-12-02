@@ -381,6 +381,8 @@ type MarketplaceResourceOrderInProgressResponse struct {
 
 	AutoApproved *bool `json:"auto_approved,omitempty" tfsdk:"auto_approved"`
 
+	AutoApprovedByRuleScope *string `json:"auto_approved_by_rule_scope,omitempty" tfsdk:"auto_approved_by_rule_scope"`
+
 	AutoApprovedByRuleUuid *string `json:"auto_approved_by_rule_uuid,omitempty" tfsdk:"auto_approved_by_rule_uuid"`
 
 	AutoApprovedCostLimitSnapshot *string `json:"auto_approved_cost_limit_snapshot,omitempty" tfsdk:"auto_approved_cost_limit_snapshot"`

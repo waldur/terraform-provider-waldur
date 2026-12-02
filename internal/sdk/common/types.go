@@ -453,6 +453,8 @@ type OpenStackAllowedAddressPair struct {
 type OpenStackCreateFloatingIPRequest struct {
 	Address *string `json:"address,omitempty" tfsdk:"address"`
 
+	ExternalNetwork *string `json:"external_network,omitempty" tfsdk:"external_network"`
+
 	IpAddress *string `json:"ip_address,omitempty" tfsdk:"ip_address"`
 
 	PortFixedIps *[]OpenStackFixedIp `json:"port_fixed_ips,omitempty" tfsdk:"port_fixed_ips"`
@@ -726,6 +728,8 @@ type OrderDetails struct {
 	Attributes map[string]interface{} `json:"attributes,omitempty" tfsdk:"attributes"`
 
 	AutoApproved *bool `json:"auto_approved,omitempty" tfsdk:"auto_approved"`
+
+	AutoApprovedByRuleScope *string `json:"auto_approved_by_rule_scope,omitempty" tfsdk:"auto_approved_by_rule_scope"`
 
 	AutoApprovedByRuleUuid *string `json:"auto_approved_by_rule_uuid,omitempty" tfsdk:"auto_approved_by_rule_uuid"`
 

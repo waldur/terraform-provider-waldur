@@ -2769,6 +2769,13 @@
               "computed": true
             },
             {
+              "name": "ticket_description_format",
+              "type": "types.String",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
               "name": "uid_source",
               "type": "types.String",
               "required": false,
@@ -3561,6 +3568,13 @@
         {
           "name": "auto_approved",
           "type": "types.Bool",
+          "required": false,
+          "optional": false,
+          "computed": true
+        },
+        {
+          "name": "auto_approved_by_rule_scope",
+          "type": "types.String",
           "required": false,
           "optional": false,
           "computed": true
@@ -5024,6 +5038,13 @@
             {
               "name": "auto_approved",
               "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
+              "name": "auto_approved_by_rule_scope",
+              "type": "types.String",
               "required": false,
               "optional": false,
               "computed": true
@@ -6988,6 +7009,13 @@
               "required": false,
               "optional": false,
               "computed": true
+            },
+            {
+              "name": "external_network",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": false
             },
             {
               "name": "ip_address",

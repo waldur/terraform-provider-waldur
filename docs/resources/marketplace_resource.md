@@ -324,7 +324,8 @@ Read-Only:
 
 - `activation_price` (Number) Activation Price
 - `auto_approved` (Boolean) Auto Approved
-- `auto_approved_by_rule_uuid` (String) Auto Approved By Rule Uuid
+- `auto_approved_by_rule_scope` (String) Whose auto-approval rule approved the order: 'project' or 'customer'; null when no rule did.
+- `auto_approved_by_rule_uuid` (String) The auto-approval rule that approved the order: the project's or the organization's, as auto_approved_by_rule_scope says.
 - `auto_approved_cost_limit_snapshot` (String) Auto Approved Cost Limit Snapshot
 - `award` (Attributes) Award (see [below for nested schema](#nestedatt--order_in_progress--award))
 - `can_terminate` (Boolean) Can Terminate

@@ -82,6 +82,7 @@ func OrderInProgressType() types.ObjectType {
 		"attachment":                            types.StringType,
 		"attributes":                            types.MapType{ElemType: types.StringType},
 		"auto_approved":                         types.BoolType,
+		"auto_approved_by_rule_scope":           types.StringType,
 		"auto_approved_by_rule_uuid":            types.StringType,
 		"auto_approved_cost_limit_snapshot":     types.StringType,
 		"award":                                 OrderInProgressAwardType(),

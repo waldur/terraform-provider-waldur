@@ -251,6 +251,7 @@ Required:
 
 Optional:
 
+- `external_network` (String) Backend ID of the external network a new floating IP is allocated from. It must be the uplink of a router connected to the subnet. When omitted, the uplink of the router on the subnet's gateway IP is used, falling back to the tenant's external network.
 - `ip_address` (String) Existing floating IP address in selected OpenStack tenant to be assigned to new virtual machine
 - `url` (String) Url
 

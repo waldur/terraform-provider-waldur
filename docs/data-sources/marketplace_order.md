@@ -26,7 +26,8 @@ Marketplace Order data source - lookup by name or UUID
 - `attachment` (String) Attachment
 - `attributes` (Map of String) Attributes structure depends on the offering type specified in the parent object. Can also be a generic object for offerings without a specific attributes schema.
 - `auto_approved` (Boolean) Auto Approved
-- `auto_approved_by_rule_uuid` (String) Auto Approved By Rule Uuid
+- `auto_approved_by_rule_scope` (String) Whose auto-approval rule approved the order: 'project' or 'customer'; null when no rule did.
+- `auto_approved_by_rule_uuid` (String) The auto-approval rule that approved the order: the project's or the organization's, as auto_approved_by_rule_scope says.
 - `auto_approved_cost_limit_snapshot` (String) Auto Approved Cost Limit Snapshot
 - `award` (Attributes) Award (see [below for nested schema](#nestedatt--award))
 - `backend_id` (String) Backend Id

@@ -962,6 +962,8 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 						Computed: true, MarkdownDescription: "If set to True, it will be possible to downscale resources"},
 					"supports_pausing": schema.BoolAttribute{
 						Computed: true, MarkdownDescription: "If set to True, it will be possible to pause resources"},
+					"ticket_description_format": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed."},
 					"uid_source": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Where each offering user's UID comes from: allocated from the POSIX ID pool (default), or taken from the user's uid_number attribute (e.g. an OIDC claim). Pair 'user_attribute' with a GID-only pool to avoid UID collisions."},
 					"unique_resource_per_attribute": schema.StringAttribute{

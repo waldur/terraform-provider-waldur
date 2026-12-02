@@ -55,8 +55,10 @@ func (d *MarketplaceOrderDataSource) Schema(ctx context.Context, req datasource.
 				Computed:    true, MarkdownDescription: "Attributes structure depends on the offering type specified in the parent object. Can also be a generic object for offerings without a specific attributes schema."},
 			"auto_approved": schema.BoolAttribute{
 				Computed: true, MarkdownDescription: "Auto Approved"},
+			"auto_approved_by_rule_scope": schema.StringAttribute{
+				Computed: true, MarkdownDescription: "Whose auto-approval rule approved the order: 'project' or 'customer'; null when no rule did."},
 			"auto_approved_by_rule_uuid": schema.StringAttribute{
-				Computed: true, MarkdownDescription: "Auto Approved By Rule Uuid"},
+				Computed: true, MarkdownDescription: "The auto-approval rule that approved the order: the project's or the organization's, as auto_approved_by_rule_scope says."},
 			"auto_approved_cost_limit_snapshot": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Auto Approved Cost Limit Snapshot",
 				Validators: []validator.String{

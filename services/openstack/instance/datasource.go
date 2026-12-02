@@ -83,6 +83,8 @@ func (d *OpenstackInstanceDataSource) Schema(ctx context.Context, req datasource
 			"floating_ips": schema.SetNestedAttribute{
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"external_network": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "Backend ID of the external network a new floating IP is allocated from. It must be the uplink of a router connected to the subnet. When omitted, the uplink of the router on the subnet's gateway IP is used, falling back to the tenant's external network."},
 						"ip_address": schema.StringAttribute{
 							Computed: true, MarkdownDescription: "Existing floating IP address in selected OpenStack tenant to be assigned to new virtual machine"},
 						"subnet": schema.StringAttribute{

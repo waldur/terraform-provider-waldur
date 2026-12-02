@@ -780,6 +780,8 @@ type MarketplaceOfferingPluginOptionsResponse struct {
 
 	SupportsPausing *bool `json:"supports_pausing,omitempty" tfsdk:"supports_pausing"`
 
+	TicketDescriptionFormat *string `json:"ticket_description_format,omitempty" tfsdk:"ticket_description_format"`
+
 	UidSource *string `json:"uid_source,omitempty" tfsdk:"uid_source"`
 
 	UniqueResourcePerAttribute *string `json:"unique_resource_per_attribute,omitempty" tfsdk:"unique_resource_per_attribute"`

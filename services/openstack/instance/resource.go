@@ -231,6 +231,8 @@ func (r *OpenstackInstanceResource) Schema(ctx context.Context, req resource.Sch
 			"floating_ips": schema.SetNestedAttribute{
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"external_network": schema.StringAttribute{
+							Optional: true, MarkdownDescription: "Backend ID of the external network a new floating IP is allocated from. It must be the uplink of a router connected to the subnet. When omitted, the uplink of the router on the subnet's gateway IP is used, falling back to the tenant's external network."},
 						"ip_address": schema.StringAttribute{
 							Optional: true, MarkdownDescription: "Existing floating IP address in selected OpenStack tenant to be assigned to new virtual machine"},
 						"subnet": schema.StringAttribute{
@@ -283,7 +285,7 @@ func (r *OpenstackInstanceResource) Schema(ctx context.Context, req resource.Sch
 				PlanModifiers: []planmodifier.Set{
 
 					setplanmodifier.UseStateForUnknown(),
-					common.SetElementsFromState{Keys: []string{"ip_address", "subnet", "url"}},
+					common.SetElementsFromState{Keys: []string{"external_network", "ip_address", "subnet", "url"}},
 				}, MarkdownDescription: "Floating IPs to assign to the instance",
 			},
 			"hypervisor_hostname": schema.StringAttribute{

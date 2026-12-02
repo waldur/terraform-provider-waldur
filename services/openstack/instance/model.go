@@ -36,6 +36,7 @@ func OpenStackAllowedAddressPairType() types.ObjectType {
 }
 func OpenStackCreateFloatingIPRequestType() types.ObjectType {
 	return types.ObjectType{AttrTypes: map[string]attr.Type{
+		"external_network":   types.StringType,
 		"ip_address":         types.StringType,
 		"subnet":             types.StringType,
 		"url":                types.StringType,

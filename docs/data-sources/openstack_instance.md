@@ -102,6 +102,7 @@ Optional:
 Read-Only:
 
 - `address` (String) The public IPv4 address of the floating IP
+- `external_network` (String) Backend ID of the external network a new floating IP is allocated from. It must be the uplink of a router connected to the subnet. When omitted, the uplink of the router on the subnet's gateway IP is used, falling back to the tenant's external network.
 - `ip_address` (String) Existing floating IP address in selected OpenStack tenant to be assigned to new virtual machine
 - `port_fixed_ips` (Attributes List) Port Fixed Ips (see [below for nested schema](#nestedatt--floating_ips--port_fixed_ips))
 - `port_mac_address` (String) MAC address of the port

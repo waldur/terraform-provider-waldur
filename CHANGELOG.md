@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-02
+
+### Added
+
+- `marketplace_offering`: new attribute `plugin_options.ticket_description_format`
+- `marketplace_order`: new attribute `auto_approved_by_rule_scope`
+- `marketplace_resource`: new attribute `order_in_progress.auto_approved_by_rule_scope`
+- `openstack_instance`: new attribute `floating_ips.external_network`
+
 ## 2026-12-01
 
 ### Added

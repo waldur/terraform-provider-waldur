@@ -97,12 +97,18 @@ func (r *MarketplaceOrderResource) Schema(ctx context.Context, req resource.Sche
 
 					boolplanmodifier.UseStateForUnknown(),
 				}, MarkdownDescription: "Auto Approved"},
+			"auto_approved_by_rule_scope": schema.StringAttribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.String{
+
+					stringplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Whose auto-approval rule approved the order: 'project' or 'customer'; null when no rule did."},
 			"auto_approved_by_rule_uuid": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
 
 					stringplanmodifier.UseStateForUnknown(),
-				}, MarkdownDescription: "Auto Approved By Rule Uuid"},
+				}, MarkdownDescription: "The auto-approval rule that approved the order: the project's or the organization's, as auto_approved_by_rule_scope says."},
 			"auto_approved_cost_limit_snapshot": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{

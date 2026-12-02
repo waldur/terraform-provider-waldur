@@ -184,6 +184,7 @@ type MarketplaceOrderModel struct {
 	Attachment                        types.String      `tfsdk:"attachment"`
 	Attributes                        types.Map         `tfsdk:"attributes"`
 	AutoApproved                      types.Bool        `tfsdk:"auto_approved"`
+	AutoApprovedByRuleScope           types.String      `tfsdk:"auto_approved_by_rule_scope"`
 	AutoApprovedByRuleUuid            types.String      `tfsdk:"auto_approved_by_rule_uuid"`
 	AutoApprovedCostLimitSnapshot     types.String      `tfsdk:"auto_approved_cost_limit_snapshot"`
 	Award                             types.Object      `tfsdk:"award"`
@@ -290,6 +291,8 @@ func (model *MarketplaceOrderModel) CopyFrom(ctx context.Context, apiResp Market
 	}
 
 	model.AutoApproved = types.BoolPointerValue(apiResp.AutoApproved)
+
+	model.AutoApprovedByRuleScope = common.StringPointerValue(apiResp.AutoApprovedByRuleScope)
 
 	model.AutoApprovedByRuleUuid = common.StringPointerValue(apiResp.AutoApprovedByRuleUuid)
 

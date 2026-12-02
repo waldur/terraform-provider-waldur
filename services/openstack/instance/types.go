@@ -184,6 +184,8 @@ type OpenstackInstanceActionDetailsResponse struct {
 }
 
 type OpenstackInstanceFloatingIpsResponse struct {
+	ExternalNetwork *string `json:"external_network,omitempty" tfsdk:"external_network"`
+
 	IpAddress *string `json:"ip_address,omitempty" tfsdk:"ip_address"`
 
 	Subnet *string `json:"subnet" tfsdk:"subnet"`
