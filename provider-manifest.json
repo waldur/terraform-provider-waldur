@@ -9262,6 +9262,20 @@
           "computed": true
         },
         {
+          "name": "default_external_network_id",
+          "type": "types.String",
+          "required": false,
+          "optional": false,
+          "computed": true
+        },
+        {
+          "name": "default_external_network_source",
+          "type": "types.String",
+          "required": false,
+          "optional": false,
+          "computed": true
+        },
+        {
           "name": "default_volume_type_name",
           "type": "types.String",
           "required": false,

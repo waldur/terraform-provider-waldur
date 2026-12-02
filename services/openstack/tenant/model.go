@@ -142,29 +142,31 @@ func (m *OpenstackTenantFiltersModel) GetSchema() schema.SingleNestedAttribute {
 }
 
 type OpenstackTenantModel struct {
-	UUID                        types.String `tfsdk:"id"`
-	AvailabilityZone            types.String `tfsdk:"availability_zone"`
-	BackendId                   types.String `tfsdk:"backend_id"`
-	Customer                    types.String `tfsdk:"customer"`
-	DefaultVolumeTypeName       types.String `tfsdk:"default_volume_type_name"`
-	Description                 types.String `tfsdk:"description"`
-	ErrorMessage                types.String `tfsdk:"error_message"`
-	ExternalNetworkId           types.String `tfsdk:"external_network_id"`
-	ExternalNetworkRefName      types.String `tfsdk:"external_network_ref_name"`
-	ExternalNetworkRefUuid      types.String `tfsdk:"external_network_ref_uuid"`
-	InternalNetworkId           types.String `tfsdk:"internal_network_id"`
-	IsManaged                   types.Bool   `tfsdk:"is_managed"`
-	MarketplaceOfferingType     types.String `tfsdk:"marketplace_offering_type"`
-	MarketplaceResourceUuid     types.String `tfsdk:"marketplace_resource_uuid"`
-	Name                        types.String `tfsdk:"name"`
-	Project                     types.String `tfsdk:"project"`
-	Quotas                      types.List   `tfsdk:"quotas"`
-	ResourceType                types.String `tfsdk:"resource_type"`
-	SkipCreationOfDefaultRouter types.Bool   `tfsdk:"skip_creation_of_default_router"`
-	State                       types.String `tfsdk:"state"`
-	Url                         types.String `tfsdk:"url"`
-	UserPassword                types.String `tfsdk:"user_password"`
-	UserUsername                types.String `tfsdk:"user_username"`
+	UUID                         types.String `tfsdk:"id"`
+	AvailabilityZone             types.String `tfsdk:"availability_zone"`
+	BackendId                    types.String `tfsdk:"backend_id"`
+	Customer                     types.String `tfsdk:"customer"`
+	DefaultExternalNetworkId     types.String `tfsdk:"default_external_network_id"`
+	DefaultExternalNetworkSource types.String `tfsdk:"default_external_network_source"`
+	DefaultVolumeTypeName        types.String `tfsdk:"default_volume_type_name"`
+	Description                  types.String `tfsdk:"description"`
+	ErrorMessage                 types.String `tfsdk:"error_message"`
+	ExternalNetworkId            types.String `tfsdk:"external_network_id"`
+	ExternalNetworkRefName       types.String `tfsdk:"external_network_ref_name"`
+	ExternalNetworkRefUuid       types.String `tfsdk:"external_network_ref_uuid"`
+	InternalNetworkId            types.String `tfsdk:"internal_network_id"`
+	IsManaged                    types.Bool   `tfsdk:"is_managed"`
+	MarketplaceOfferingType      types.String `tfsdk:"marketplace_offering_type"`
+	MarketplaceResourceUuid      types.String `tfsdk:"marketplace_resource_uuid"`
+	Name                         types.String `tfsdk:"name"`
+	Project                      types.String `tfsdk:"project"`
+	Quotas                       types.List   `tfsdk:"quotas"`
+	ResourceType                 types.String `tfsdk:"resource_type"`
+	SkipCreationOfDefaultRouter  types.Bool   `tfsdk:"skip_creation_of_default_router"`
+	State                        types.String `tfsdk:"state"`
+	Url                          types.String `tfsdk:"url"`
+	UserPassword                 types.String `tfsdk:"user_password"`
+	UserUsername                 types.String `tfsdk:"user_username"`
 }
 
 // CopyFrom maps the API response to the model fields.
@@ -178,6 +180,10 @@ func (model *OpenstackTenantModel) CopyFrom(ctx context.Context, apiResp Opensta
 	model.BackendId = common.StringPointerValue(apiResp.BackendId)
 
 	model.Customer = common.StringPointerValue(apiResp.Customer)
+
+	model.DefaultExternalNetworkId = common.StringPointerValue(apiResp.DefaultExternalNetworkId)
+
+	model.DefaultExternalNetworkSource = common.StringPointerValue(apiResp.DefaultExternalNetworkSource)
 
 	model.DefaultVolumeTypeName = common.StringPointerValue(apiResp.DefaultVolumeTypeName)
 

@@ -77,6 +77,10 @@ type OpenstackTenantResponse struct {
 
 	Customer *string `json:"customer,omitempty" tfsdk:"customer"`
 
+	DefaultExternalNetworkId *string `json:"default_external_network_id,omitempty" tfsdk:"default_external_network_id"`
+
+	DefaultExternalNetworkSource *string `json:"default_external_network_source,omitempty" tfsdk:"default_external_network_source"`
+
 	DefaultVolumeTypeName *string `json:"default_volume_type_name,omitempty" tfsdk:"default_volume_type_name"`
 
 	Description *string `json:"description,omitempty" tfsdk:"description"`

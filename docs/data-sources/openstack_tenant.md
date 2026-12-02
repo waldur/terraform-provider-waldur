@@ -25,6 +25,8 @@ Openstack Tenant data source - lookup by name or UUID
 - `availability_zone` (String) Optional availability group. Will be used for all instances provisioned in this tenant
 - `backend_id` (String) ID of tenant in the OpenStack backend
 - `customer` (String) Customer
+- `default_external_network_id` (String) Backend ID of the provider's default external network for the tenant's organization on this cloud: the organization's own default, else the cloud's. A router uplink on this network is used for automatic floating IPs even when it is not shared.
+- `default_external_network_source` (String) Where default_external_network_id comes from: 'organization' (the organization's own default on this cloud), 'cloud' (the cloud's default) or null when neither is set.
 - `default_volume_type_name` (String) Volume type name to use when creating volumes.
 - `description` (String) Description
 - `error_message` (String) Error Message

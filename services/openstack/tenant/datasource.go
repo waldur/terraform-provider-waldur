@@ -47,6 +47,10 @@ func (d *OpenstackTenantDataSource) Schema(ctx context.Context, req datasource.S
 				Computed: true, MarkdownDescription: "ID of tenant in the OpenStack backend"},
 			"customer": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Customer"},
+			"default_external_network_id": schema.StringAttribute{
+				Computed: true, MarkdownDescription: "Backend ID of the provider's default external network for the tenant's organization on this cloud: the organization's own default, else the cloud's. A router uplink on this network is used for automatic floating IPs even when it is not shared."},
+			"default_external_network_source": schema.StringAttribute{
+				Computed: true, MarkdownDescription: "Where default_external_network_id comes from: 'organization' (the organization's own default on this cloud), 'cloud' (the cloud's default) or null when neither is set."},
 			"default_volume_type_name": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Volume type name to use when creating volumes."},
 			"description": schema.StringAttribute{

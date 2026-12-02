@@ -4,6 +4,13 @@
 
 ### Added
 
+- `openstack_tenant`: new attribute `default_external_network_id`
+- `openstack_tenant`: new attribute `default_external_network_source`
+
+## 2026-12-02
+
+### Added
+
 - `marketplace_offering`: new attribute `plugin_options.ticket_description_format`
 - `marketplace_order`: new attribute `auto_approved_by_rule_scope`
 - `marketplace_resource`: new attribute `order_in_progress.auto_approved_by_rule_scope`
