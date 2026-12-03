@@ -22,6 +22,7 @@ type MarketplaceOfferingFiltersModel struct {
 	CanCreateOfferingUser   types.Bool   `tfsdk:"can_create_offering_user"`
 	CategoryGroupUuid       types.String `tfsdk:"category_group_uuid"`
 	CategoryUuid            types.String `tfsdk:"category_uuid"`
+	CollapseChildOfferings  types.Bool   `tfsdk:"collapse_child_offerings"`
 	ConsumerCustomerUuid    types.String `tfsdk:"consumer_customer_uuid"`
 	Created                 types.String `tfsdk:"created"`
 	CreatedBefore           types.String `tfsdk:"created_before"`
@@ -94,6 +95,10 @@ func (m *MarketplaceOfferingFiltersModel) GetSchema() schema.SingleNestedAttribu
 			"category_uuid": schema.StringAttribute{
 				Optional:            true,
 				MarkdownDescription: "Category UUID",
+			},
+			"collapse_child_offerings": schema.BoolAttribute{
+				Optional:            true,
+				MarkdownDescription: "An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.",
 			},
 			"consumer_customer_uuid": schema.StringAttribute{
 				Optional:            true,
@@ -242,6 +247,7 @@ func (m *MarketplaceOfferingFiltersModel) GetSchema() schema.SingleNestedAttribu
 type MarketplaceOfferingModel struct {
 	UUID                       types.String `tfsdk:"id"`
 	AccountSettings            types.Object `tfsdk:"account_settings"`
+	AggregatedOfferingCount    types.Int64  `tfsdk:"aggregated_offering_count"`
 	Attributes                 types.Map    `tfsdk:"attributes"`
 	BackendId                  types.String `tfsdk:"backend_id"`
 	Billable                   types.Bool   `tfsdk:"billable"`
@@ -417,6 +423,8 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 			}},
 		}}.AttrTypes)
 	}
+
+	model.AggregatedOfferingCount = types.Int64PointerValue(apiResp.AggregatedOfferingCount)
 
 	if apiResp.Attributes != nil {
 		valAttributes, diagsAttributes := types.MapValueFrom(ctx, types.StringType, apiResp.Attributes)

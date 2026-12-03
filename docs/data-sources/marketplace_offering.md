@@ -23,6 +23,7 @@ Marketplace Offering data source - lookup by name or UUID
 ### Read-Only
 
 - `account_settings` (Attributes) Account Settings (see [below for nested schema](#nestedatt--account_settings))
+- `aggregated_offering_count` (Number) For an aggregate in a list with collapse_child_offerings: how many of the child offerings it stands for the caller could order, in the organization and project the list is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise.
 - `attributes` (Map of String) Attributes
 - `backend_id` (String) Backend Id
 - `billable` (Boolean) Purchase and usage is invoiced.
@@ -115,6 +116,7 @@ Optional:
 - `can_create_offering_user` (Boolean) Can create offering user
 - `category_group_uuid` (String) Category group UUID
 - `category_uuid` (String) Category UUID
+- `collapse_child_offerings` (Boolean) An aggregate is a scopeless child offering that stands for its siblings of the same type in the catalog, for example one VM entry for every tenant of an OpenStack cloud. When true, a list shows the aggregate instead of the child offerings it stands for. Otherwise a list leaves the aggregates out and shows the child offerings, as before aggregates existed. Retrieving an offering by UUID is not affected.
 - `consumer_customer_uuid` (String) Consumer customer UUID
 - `created` (String) Created after
 - `created_before` (String) Created before

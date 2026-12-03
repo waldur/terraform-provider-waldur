@@ -142,6 +142,8 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 				},
 				Computed: true, MarkdownDescription: "Account Settings",
 			},
+			"aggregated_offering_count": schema.Int64Attribute{
+				Computed: true, MarkdownDescription: "For an aggregate in a list with collapse_child_offerings: how many of the child offerings it stands for the caller could order, in the organization and project the list is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise."},
 			"attributes": schema.MapAttribute{
 				ElementType: types.StringType,
 				Computed:    true, MarkdownDescription: "Attributes"},

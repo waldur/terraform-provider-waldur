@@ -743,6 +743,13 @@
           ]
         },
         {
+          "name": "aggregated_offering_count",
+          "type": "types.Int64",
+          "required": false,
+          "optional": false,
+          "computed": true
+        },
+        {
           "name": "attributes",
           "type": "types.Map",
           "required": false,

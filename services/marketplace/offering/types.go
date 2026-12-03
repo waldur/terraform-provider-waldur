@@ -12,6 +12,8 @@ type MarketplaceOfferingResponse struct {
 
 	AccountSettings *MarketplaceOfferingAccountSettingsResponse `json:"account_settings,omitempty" tfsdk:"account_settings"`
 
+	AggregatedOfferingCount *int64 `json:"aggregated_offering_count,omitempty" tfsdk:"aggregated_offering_count"`
+
 	Attributes common.JSONStringMap `json:"attributes,omitempty" tfsdk:"attributes"`
 
 	BackendId *string `json:"backend_id,omitempty" tfsdk:"backend_id"`

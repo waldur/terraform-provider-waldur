@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03
+
+### Added
+
+- `marketplace_offering`: new attribute `aggregated_offering_count`
+
 ## 2026-12-02
 
 ### Added
