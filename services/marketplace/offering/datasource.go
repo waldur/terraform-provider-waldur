@@ -952,7 +952,7 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 					"slurm_monitor_cluster_name": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Name of the cluster in slurm-monitor (Sonar's cluster name)."},
 					"slurm_periodic_policy_enabled": schema.BoolAttribute{
-						Computed: true, MarkdownDescription: "Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and fairshare decay for site-agent managed SLURM offerings."},
+						Computed: true, MarkdownDescription: "Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and raw usage resets for site-agent managed SLURM offerings."},
 					"snapshot_size_limit_gb": schema.Int64Attribute{
 						Computed: true, MarkdownDescription: "Default limit for snapshot size in GB",
 						Validators: []validator.Int64{

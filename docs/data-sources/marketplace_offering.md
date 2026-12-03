@@ -584,7 +584,7 @@ Read-Only:
 - `slurm_maintenance_sync_enabled` (Boolean) When enabled, the site agent turns published maintenance announcements for this offering into Slurm MAINT reservations (full outage: all nodes; partial outage: the named partitions), so the scheduler holds back jobs that would run into them, and imports maintenance reservations made on the cluster as draft announcements.
 - `slurm_monitor_api_url` (String) slurm-monitor API URL (ending in /api/v2) with the cluster's per-job samples (GPU, CPU, memory over time). Must also be listed in the SLURM_MONITOR_ALLOWED_API_URLS setting. Leave empty to hide job performance. Without FirecREST, the allocations get a read-only workspace from it: jobs, their performance, job statistics and software.
 - `slurm_monitor_cluster_name` (String) Name of the cluster in slurm-monitor (Sonar's cluster name).
-- `slurm_periodic_policy_enabled` (Boolean) Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and fairshare decay for site-agent managed SLURM offerings.
+- `slurm_periodic_policy_enabled` (Boolean) Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and raw usage resets for site-agent managed SLURM offerings.
 - `snapshot_size_limit_gb` (Number) Default limit for snapshot size in GB
 - `storage_mode` (String) Storage mode for OpenStack offering
 - `supports_downscaling` (Boolean) If set to True, it will be possible to downscale resources
