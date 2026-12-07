@@ -557,6 +557,12 @@ Read-Only:
 - `openstack_offering_uuid_list` (List of String) List of UUID of OpenStack offerings where tenant can be created
 - `pre_flight_check_enabled` (Boolean) Check the tenant's quotas before an instance is ordered
 - `project_permanent_directory` (String) HEAppE project permanent directory
+- `release_allow_downgrade` (Boolean) If set to True, a resource may also move to an earlier release.
+- `release_label` (String) What the UI calls a release, such as 'Platform version'. 'Release' when empty.
+- `release_minimum_stability` (String) The least stable release that may be ordered or moved to: stable, rc, beta or alpha. Stable when omitted.
+- `release_required` (Boolean) If set to True, an order must name a release.
+- `release_upgrade_policy` (String) Which releases a resource may move to: none; patch, within its major.minor; minor, within its major version; or any. Any when omitted.
+- `releases_enabled` (Boolean) If set to True, the offering publishes releases: an order may name one, and a resource may move to another under the rules below.
 - `renewal_limit_decrease_policy` (String) What a renewal that only lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs out). Neither refunds or credits anything.
 - `require_effective_id_for_highlighted_display` (Boolean) If set to True, highlighted backend ID display is only shown when the resource has an effective_id.
 - `require_purchase_order_upload` (Boolean) If set to True, users will be required to upload purchase orders.

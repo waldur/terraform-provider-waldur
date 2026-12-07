@@ -53,6 +53,7 @@ Marketplace Resource data source - lookup by name or UUID
 - `offering_description` (String) Offering Description
 - `offering_image` (String) Offering Image
 - `offering_plugin_options` (Map of String) Public data used by specific plugin, such as storage mode for OpenStack.
+- `offering_release_settings` (Attributes) Offering Release Settings (see [below for nested schema](#nestedatt--offering_release_settings))
 - `offering_shared` (Boolean) Accessible to all customers.
 - `offering_slug` (String) Offering Slug
 - `offering_state` (String) Offering State
@@ -308,6 +309,16 @@ Read-Only:
 - `type` (String) Unique internal name of the measured unit, for example floating_ip.
 - `unit_factor` (Number) The conversion factor from backend units to measured_unit
 - `uuid` (String) Uuid
+
+
+<a id="nestedatt--offering_release_settings"></a>
+### Nested Schema for `offering_release_settings`
+
+Read-Only:
+
+- `enabled` (Boolean) Enabled
+- `label` (String) What the offering calls a release.
+- `upgrade_policy` (String) Upgrade Policy
 
 
 <a id="nestedatt--order_in_progress"></a>

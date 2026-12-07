@@ -76,6 +76,13 @@ func OfferingComponentType() types.ObjectType {
 		"uuid":                   types.StringType,
 	}}
 }
+func OfferingReleaseSettingsType() types.ObjectType {
+	return types.ObjectType{AttrTypes: map[string]attr.Type{
+		"enabled":        types.BoolType,
+		"label":          types.StringType,
+		"upgrade_policy": types.StringType,
+	}}
+}
 func OrderInProgressType() types.ObjectType {
 	return types.ObjectType{AttrTypes: map[string]attr.Type{
 		"activation_price":                      types.Float64Type,
@@ -490,6 +497,7 @@ type MarketplaceResourceModel struct {
 	OfferingDescription        types.String      `tfsdk:"offering_description"`
 	OfferingImage              types.String      `tfsdk:"offering_image"`
 	OfferingPluginOptions      types.Map         `tfsdk:"offering_plugin_options"`
+	OfferingReleaseSettings    types.Object      `tfsdk:"offering_release_settings"`
 	OfferingShared             types.Bool        `tfsdk:"offering_shared"`
 	OfferingSlug               types.String      `tfsdk:"offering_slug"`
 	OfferingState              types.String      `tfsdk:"offering_state"`
@@ -666,6 +674,14 @@ func (model *MarketplaceResourceModel) CopyFrom(ctx context.Context, apiResp Mar
 		model.OfferingPluginOptions = valOfferingPluginOptions
 	} else {
 		model.OfferingPluginOptions = types.MapNull(types.StringType)
+	}
+
+	if apiResp.OfferingReleaseSettings != nil {
+		valOfferingReleaseSettings, diagsOfferingReleaseSettings := types.ObjectValueFrom(ctx, OfferingReleaseSettingsType().AttrTypes, *apiResp.OfferingReleaseSettings)
+		diags.Append(diagsOfferingReleaseSettings...)
+		model.OfferingReleaseSettings = valOfferingReleaseSettings
+	} else {
+		model.OfferingReleaseSettings = types.ObjectNull(OfferingReleaseSettingsType().AttrTypes)
 	}
 
 	model.OfferingShared = types.BoolPointerValue(apiResp.OfferingShared)

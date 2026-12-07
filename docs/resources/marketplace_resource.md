@@ -83,6 +83,7 @@ resource "waldur_marketplace_resource" "example" {
 - `offering_description` (String) Offering Description
 - `offering_image` (String) Offering Image
 - `offering_plugin_options` (Map of String) Public data used by specific plugin, such as storage mode for OpenStack.
+- `offering_release_settings` (Attributes) Offering Release Settings (see [below for nested schema](#nestedatt--offering_release_settings))
 - `offering_shared` (Boolean) Accessible to all customers.
 - `offering_slug` (String) Offering Slug
 - `offering_state` (String) Offering State
@@ -298,6 +299,16 @@ Read-Only:
 - `is_builtin` (Boolean) The API's older name for ``billed_per_plan``. It used to ask the plugin registry whether this component's type is one the plugin declares, which left out the OpenStack per-volume-type quotas: they are created by the volume type sync rather than declared, so the API called them provider components while the billing resolver treated them as builtin. Reading the stored flag makes the two agree.
 - `offering_uuid` (String) Offering Uuid
 - `uuid` (String) Uuid
+
+
+<a id="nestedatt--offering_release_settings"></a>
+### Nested Schema for `offering_release_settings`
+
+Optional:
+
+- `enabled` (Boolean) Enabled
+- `label` (String) What the offering calls a release.
+- `upgrade_policy` (String) Upgrade Policy
 
 
 <a id="nestedatt--order_in_progress"></a>

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-07
+
+### Added
+
+- `marketplace_offering`: new attribute `plugin_options.release_allow_downgrade`
+- `marketplace_offering`: new attribute `plugin_options.release_label`
+- `marketplace_offering`: new attribute `plugin_options.release_minimum_stability`
+- `marketplace_offering`: new attribute `plugin_options.release_required`
+- `marketplace_offering`: new attribute `plugin_options.release_upgrade_policy`
+- `marketplace_offering`: new attribute `plugin_options.releases_enabled`
+- `marketplace_resource`: new attribute `offering_release_settings`
+
 ## 2026-12-03
 
 ### Added

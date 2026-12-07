@@ -344,6 +344,20 @@ func (d *MarketplaceResourceDataSource) Schema(ctx context.Context, req datasour
 			"offering_plugin_options": schema.MapAttribute{
 				ElementType: types.StringType,
 				Computed:    true, MarkdownDescription: "Public data used by specific plugin, such as storage mode for OpenStack."},
+			"offering_release_settings": schema.SingleNestedAttribute{
+				Attributes: map[string]schema.Attribute{
+					"enabled": schema.BoolAttribute{
+						Computed: true, MarkdownDescription: "Enabled"},
+					"label": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "What the offering calls a release."},
+					"upgrade_policy": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Upgrade Policy",
+						Validators: []validator.String{
+							stringvalidator.OneOf("none", "patch", "minor", "any"),
+						}},
+				},
+				Computed: true, MarkdownDescription: "Offering Release Settings",
+			},
 			"offering_shared": schema.BoolAttribute{
 				Computed: true, MarkdownDescription: "Accessible to all customers."},
 			"offering_slug": schema.StringAttribute{

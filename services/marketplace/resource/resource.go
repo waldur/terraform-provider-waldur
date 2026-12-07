@@ -794,6 +794,39 @@ func (r *MarketplaceResourceResource) Schema(ctx context.Context, req resource.S
 
 					mapplanmodifier.UseStateForUnknown(),
 				}, MarkdownDescription: "Public data used by specific plugin, such as storage mode for OpenStack."},
+			"offering_release_settings": schema.SingleNestedAttribute{
+				Attributes: map[string]schema.Attribute{
+					"enabled": schema.BoolAttribute{
+						Optional: true,
+						Computed: true,
+						PlanModifiers: []planmodifier.Bool{
+
+							boolplanmodifier.UseStateForUnknown(),
+						}, MarkdownDescription: "Enabled"},
+					"label": schema.StringAttribute{
+						Optional: true,
+						Computed: true,
+						PlanModifiers: []planmodifier.String{
+
+							stringplanmodifier.UseStateForUnknown(),
+						}, MarkdownDescription: "What the offering calls a release."},
+					"upgrade_policy": schema.StringAttribute{
+						Optional: true,
+						Computed: true,
+						PlanModifiers: []planmodifier.String{
+
+							stringplanmodifier.UseStateForUnknown(),
+						}, MarkdownDescription: "Upgrade Policy",
+						Validators: []validator.String{
+							stringvalidator.OneOf("none", "patch", "minor", "any"),
+						}},
+				},
+				Computed: true,
+				PlanModifiers: []planmodifier.Object{
+
+					objectplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Offering Release Settings",
+			},
 			"offering_shared": schema.BoolAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.Bool{

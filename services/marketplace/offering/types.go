@@ -718,6 +718,18 @@ type MarketplaceOfferingPluginOptionsResponse struct {
 
 	ProjectPermanentDirectory *string `json:"project_permanent_directory,omitempty" tfsdk:"project_permanent_directory"`
 
+	ReleaseAllowDowngrade *bool `json:"release_allow_downgrade,omitempty" tfsdk:"release_allow_downgrade"`
+
+	ReleaseLabel *string `json:"release_label,omitempty" tfsdk:"release_label"`
+
+	ReleaseMinimumStability *string `json:"release_minimum_stability,omitempty" tfsdk:"release_minimum_stability"`
+
+	ReleaseRequired *bool `json:"release_required,omitempty" tfsdk:"release_required"`
+
+	ReleaseUpgradePolicy *string `json:"release_upgrade_policy,omitempty" tfsdk:"release_upgrade_policy"`
+
+	ReleasesEnabled *bool `json:"releases_enabled,omitempty" tfsdk:"releases_enabled"`
+
 	RenewalLimitDecreasePolicy *string `json:"renewal_limit_decrease_policy,omitempty" tfsdk:"renewal_limit_decrease_policy"`
 
 	RequireEffectiveIdForHighlightedDisplay *bool `json:"require_effective_id_for_highlighted_display,omitempty" tfsdk:"require_effective_id_for_highlighted_display"`

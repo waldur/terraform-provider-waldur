@@ -2552,6 +2552,48 @@
               "computed": true
             },
             {
+              "name": "release_allow_downgrade",
+              "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
+              "name": "release_label",
+              "type": "types.String",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
+              "name": "release_minimum_stability",
+              "type": "types.String",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
+              "name": "release_required",
+              "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
+              "name": "release_upgrade_policy",
+              "type": "types.String",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
+              "name": "releases_enabled",
+              "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
               "name": "renewal_limit_decrease_policy",
               "type": "types.String",
               "required": false,
@@ -4957,6 +4999,36 @@
           "required": false,
           "optional": false,
           "computed": true
+        },
+        {
+          "name": "offering_release_settings",
+          "type": "types.Object",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "attributes": [
+            {
+              "name": "enabled",
+              "type": "types.Bool",
+              "required": false,
+              "optional": true,
+              "computed": true
+            },
+            {
+              "name": "label",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            },
+            {
+              "name": "upgrade_policy",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            }
+          ]
         },
         {
           "name": "offering_shared",

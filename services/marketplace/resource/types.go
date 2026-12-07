@@ -94,6 +94,8 @@ type MarketplaceResourceResponse struct {
 
 	OfferingPluginOptions common.JSONStringMap `json:"offering_plugin_options,omitempty" tfsdk:"offering_plugin_options"`
 
+	OfferingReleaseSettings *MarketplaceResourceOfferingReleaseSettingsResponse `json:"offering_release_settings,omitempty" tfsdk:"offering_release_settings"`
+
 	OfferingShared *bool `json:"offering_shared,omitempty" tfsdk:"offering_shared"`
 
 	OfferingSlug *string `json:"offering_slug,omitempty" tfsdk:"offering_slug"`
@@ -364,6 +366,14 @@ type MarketplaceResourceOfferingComponentsSpendingLimitPeriodsResponse struct {
 }
 
 type MarketplaceResourceOfferingPluginOptionsResponse struct {
+}
+
+type MarketplaceResourceOfferingReleaseSettingsResponse struct {
+	Enabled *bool `json:"enabled,omitempty" tfsdk:"enabled"`
+
+	Label *string `json:"label,omitempty" tfsdk:"label"`
+
+	UpgradePolicy *string `json:"upgrade_policy,omitempty" tfsdk:"upgrade_policy"`
 }
 
 type MarketplaceResourceOptionSecretsResponse struct {
