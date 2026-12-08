@@ -2559,22 +2559,8 @@
               "computed": true
             },
             {
-              "name": "release_label",
-              "type": "types.String",
-              "required": false,
-              "optional": false,
-              "computed": true
-            },
-            {
               "name": "release_minimum_stability",
               "type": "types.String",
-              "required": false,
-              "optional": false,
-              "computed": true
-            },
-            {
-              "name": "release_required",
-              "type": "types.Bool",
               "required": false,
               "optional": false,
               "computed": true

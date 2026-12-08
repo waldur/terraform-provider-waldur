@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08
+
+### ⚠️ Breaking changes
+
+- `marketplace_offering`: removed attribute `plugin_options.release_label`
+- `marketplace_offering`: removed attribute `plugin_options.release_required`
+
 ## 2026-12-07
 
 ### Added

@@ -720,11 +720,7 @@ type MarketplaceOfferingPluginOptionsResponse struct {
 
 	ReleaseAllowDowngrade *bool `json:"release_allow_downgrade,omitempty" tfsdk:"release_allow_downgrade"`
 
-	ReleaseLabel *string `json:"release_label,omitempty" tfsdk:"release_label"`
-
 	ReleaseMinimumStability *string `json:"release_minimum_stability,omitempty" tfsdk:"release_minimum_stability"`
-
-	ReleaseRequired *bool `json:"release_required,omitempty" tfsdk:"release_required"`
 
 	ReleaseUpgradePolicy *string `json:"release_upgrade_policy,omitempty" tfsdk:"release_upgrade_policy"`
 
