@@ -97,6 +97,13 @@ func (r *StructureCustomerResource) Schema(ctx context.Context, req resource.Sch
 
 					stringplanmodifier.UseStateForUnknown(),
 				}, MarkdownDescription: "Agreement Number"},
+			"allow_project_invitations_before_start": schema.BoolAttribute{
+				Optional: true,
+				Computed: true,
+				PlanModifiers: []planmodifier.Bool{
+
+					boolplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date."},
 			"apartment_nr": schema.StringAttribute{
 				Optional: true,
 				Computed: true,
@@ -851,6 +858,10 @@ func (r *StructureCustomerResource) Create(ctx context.Context, req resource.Cre
 
 		requestBody.AgreementNumber = data.AgreementNumber.ValueStringPointer()
 	}
+	if !data.AllowProjectInvitationsBeforeStart.IsNull() && !data.AllowProjectInvitationsBeforeStart.IsUnknown() {
+
+		requestBody.AllowProjectInvitationsBeforeStart = data.AllowProjectInvitationsBeforeStart.ValueBoolPointer()
+	}
 	if !data.ApartmentNr.IsNull() && !data.ApartmentNr.IsUnknown() {
 
 		requestBody.ApartmentNr = data.ApartmentNr.ValueStringPointer()
@@ -1087,6 +1098,11 @@ func (r *StructureCustomerResource) Update(ctx context.Context, req resource.Upd
 		anyChanges = true
 
 		requestBody.AgreementNumber = data.AgreementNumber.ValueStringPointer()
+	}
+	if !data.AllowProjectInvitationsBeforeStart.IsNull() && !data.AllowProjectInvitationsBeforeStart.IsUnknown() && !data.AllowProjectInvitationsBeforeStart.Equal(state.AllowProjectInvitationsBeforeStart) {
+		anyChanges = true
+
+		requestBody.AllowProjectInvitationsBeforeStart = data.AllowProjectInvitationsBeforeStart.ValueBoolPointer()
 	}
 	if !data.ApartmentNr.IsNull() && !data.ApartmentNr.IsUnknown() && !data.ApartmentNr.Equal(state.ApartmentNr) {
 		anyChanges = true

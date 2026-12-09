@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09
+
+### Added
+
+- `structure_customer`: new attribute `allow_project_invitations_before_start`
+
 ## 2026-12-08
 
 ### ⚠️ Breaking changes

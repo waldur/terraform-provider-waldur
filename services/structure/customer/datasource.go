@@ -58,6 +58,8 @@ func (d *StructureCustomerDataSource) Schema(ctx context.Context, req datasource
 				Computed: true, MarkdownDescription: "Address"},
 			"agreement_number": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Agreement Number"},
+			"allow_project_invitations_before_start": schema.BoolAttribute{
+				Computed: true, MarkdownDescription: "When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date."},
 			"apartment_nr": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Apartment Nr"},
 			"archived": schema.BoolAttribute{

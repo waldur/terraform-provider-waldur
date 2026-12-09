@@ -15,6 +15,8 @@ type StructureCustomerCreateRequest struct {
 
 	AgreementNumber *string `json:"agreement_number,omitempty" tfsdk:"agreement_number"`
 
+	AllowProjectInvitationsBeforeStart *bool `json:"allow_project_invitations_before_start,omitempty" tfsdk:"allow_project_invitations_before_start"`
+
 	ApartmentNr *string `json:"apartment_nr,omitempty" tfsdk:"apartment_nr"`
 
 	Archived *bool `json:"archived,omitempty" tfsdk:"archived"`
@@ -112,6 +114,8 @@ type StructureCustomerUpdateRequest struct {
 	Address *string `json:"address,omitempty" tfsdk:"address"`
 
 	AgreementNumber *string `json:"agreement_number,omitempty" tfsdk:"agreement_number"`
+
+	AllowProjectInvitationsBeforeStart *bool `json:"allow_project_invitations_before_start,omitempty" tfsdk:"allow_project_invitations_before_start"`
 
 	ApartmentNr *string `json:"apartment_nr,omitempty" tfsdk:"apartment_nr"`
 
@@ -212,6 +216,8 @@ type StructureCustomerResponse struct {
 	Address *string `json:"address,omitempty" tfsdk:"address"`
 
 	AgreementNumber *string `json:"agreement_number,omitempty" tfsdk:"agreement_number"`
+
+	AllowProjectInvitationsBeforeStart *bool `json:"allow_project_invitations_before_start,omitempty" tfsdk:"allow_project_invitations_before_start"`
 
 	ApartmentNr *string `json:"apartment_nr,omitempty" tfsdk:"apartment_nr"`
 

@@ -32,6 +32,7 @@ resource "waldur_structure_customer" "example" {
 - `accounting_start_date` (String) Accounting Start Date
 - `address` (String) Address
 - `agreement_number` (String) Agreement Number
+- `allow_project_invitations_before_start` (Boolean) When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.
 - `apartment_nr` (String) Apartment Nr
 - `archived` (Boolean) Archived
 - `backend_id` (String) Organization identifier in another application.

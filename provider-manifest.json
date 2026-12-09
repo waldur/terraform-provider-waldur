@@ -10212,6 +10212,13 @@
           "computed": true
         },
         {
+          "name": "allow_project_invitations_before_start",
+          "type": "types.Bool",
+          "required": false,
+          "optional": true,
+          "computed": true
+        },
+        {
           "name": "apartment_nr",
           "type": "types.String",
           "required": false,
