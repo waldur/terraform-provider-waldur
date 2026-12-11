@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11
+
+### Added
+
+- `structure_customer`: new attribute `project_billing_visibility`
+- `structure_project`: new attribute `customer_project_billing_visibility`
+
 ## 2026-12-09
 
 ### Added

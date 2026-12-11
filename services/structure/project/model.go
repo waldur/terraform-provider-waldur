@@ -268,6 +268,7 @@ type StructureProjectModel struct {
 	Customer                             types.String      `tfsdk:"customer"`
 	CustomerDisplayBillingInfoInProjects types.Bool        `tfsdk:"customer_display_billing_info_in_projects"`
 	CustomerGracePeriodDays              types.Int64       `tfsdk:"customer_grace_period_days"`
+	CustomerProjectBillingVisibility     types.String      `tfsdk:"customer_project_billing_visibility"`
 	CustomerSlug                         types.String      `tfsdk:"customer_slug"`
 	Description                          types.String      `tfsdk:"description"`
 	EffectiveEndDate                     types.String      `tfsdk:"effective_end_date"`
@@ -354,6 +355,8 @@ func (model *StructureProjectModel) CopyFrom(ctx context.Context, apiResp Struct
 	model.CustomerDisplayBillingInfoInProjects = types.BoolPointerValue(apiResp.CustomerDisplayBillingInfoInProjects)
 
 	model.CustomerGracePeriodDays = types.Int64PointerValue(apiResp.CustomerGracePeriodDays)
+
+	model.CustomerProjectBillingVisibility = common.StringPointerValue(apiResp.CustomerProjectBillingVisibility)
 
 	model.CustomerSlug = common.StringPointerValue(apiResp.CustomerSlug)
 

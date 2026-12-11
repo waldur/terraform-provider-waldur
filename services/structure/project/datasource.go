@@ -117,9 +117,11 @@ func (d *StructureProjectDataSource) Schema(ctx context.Context, req datasource.
 			"customer": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Customer"},
 			"customer_display_billing_info_in_projects": schema.BoolAttribute{
-				Computed: true, MarkdownDescription: "Customer Display Billing Info In Projects"},
+				Computed: true, MarkdownDescription: "Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs."},
 			"customer_grace_period_days": schema.Int64Attribute{
 				Computed: true, MarkdownDescription: "Grace period days set at the customer (organization) level. Used as default when project-level is not set."},
+			"customer_project_billing_visibility": schema.StringAttribute{
+				Computed: true, MarkdownDescription: "Who among a project's own users sees its costs and credit. Organization roles are not affected."},
 			"customer_slug": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Customer Slug"},
 			"description": schema.StringAttribute{

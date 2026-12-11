@@ -77,6 +77,8 @@ type StructureCustomerCreateRequest struct {
 
 	Postal *string `json:"postal,omitempty" tfsdk:"postal"`
 
+	ProjectBillingVisibility *string `json:"project_billing_visibility,omitempty" tfsdk:"project_billing_visibility"`
+
 	ProjectMetadataChecklist *string `json:"project_metadata_checklist,omitempty" tfsdk:"project_metadata_checklist"`
 
 	ProjectSlugTemplate *string `json:"project_slug_template,omitempty" tfsdk:"project_slug_template"`
@@ -176,6 +178,8 @@ type StructureCustomerUpdateRequest struct {
 	PhoneNumber *string `json:"phone_number,omitempty" tfsdk:"phone_number"`
 
 	Postal *string `json:"postal,omitempty" tfsdk:"postal"`
+
+	ProjectBillingVisibility *string `json:"project_billing_visibility,omitempty" tfsdk:"project_billing_visibility"`
 
 	ProjectMetadataChecklist *string `json:"project_metadata_checklist,omitempty" tfsdk:"project_metadata_checklist"`
 
@@ -304,6 +308,8 @@ type StructureCustomerResponse struct {
 	PhoneNumber *string `json:"phone_number,omitempty" tfsdk:"phone_number"`
 
 	Postal *string `json:"postal,omitempty" tfsdk:"postal"`
+
+	ProjectBillingVisibility *string `json:"project_billing_visibility,omitempty" tfsdk:"project_billing_visibility"`
 
 	ProjectMetadataChecklist *string `json:"project_metadata_checklist,omitempty" tfsdk:"project_metadata_checklist"`
 

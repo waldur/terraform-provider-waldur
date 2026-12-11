@@ -30,8 +30,9 @@ Structure Project data source - lookup by name or UUID
 - `backend_id` (String) Backend Id
 - `billing_price_estimate` (Attributes) Billing Price Estimate (see [below for nested schema](#nestedatt--billing_price_estimate))
 - `customer` (String) Customer
-- `customer_display_billing_info_in_projects` (Boolean) Customer Display Billing Info In Projects
+- `customer_display_billing_info_in_projects` (Boolean) Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.
 - `customer_grace_period_days` (Number) Grace period days set at the customer (organization) level. Used as default when project-level is not set.
+- `customer_project_billing_visibility` (String) Who among a project's own users sees its costs and credit. Organization roles are not affected.
 - `customer_slug` (String) Customer Slug
 - `description` (String) Project description (HTML content will be sanitized)
 - `effective_end_date` (String) Effective end date including grace period. After this date, project resources will be terminated.

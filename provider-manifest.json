@@ -10768,6 +10768,13 @@
           "computed": true
         },
         {
+          "name": "project_billing_visibility",
+          "type": "types.String",
+          "required": false,
+          "optional": true,
+          "computed": true
+        },
+        {
           "name": "project_metadata_checklist",
           "type": "types.String",
           "required": false,
@@ -11152,6 +11159,13 @@
         {
           "name": "customer_grace_period_days",
           "type": "types.Int64",
+          "required": false,
+          "optional": false,
+          "computed": true
+        },
+        {
+          "name": "customer_project_billing_visibility",
+          "type": "types.String",
           "required": false,
           "optional": false,
           "computed": true

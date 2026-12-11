@@ -240,6 +240,7 @@ type StructureCustomerModel struct {
 	PaymentProfiles                    types.List        `tfsdk:"payment_profiles"`
 	PhoneNumber                        types.String      `tfsdk:"phone_number"`
 	Postal                             types.String      `tfsdk:"postal"`
+	ProjectBillingVisibility           types.String      `tfsdk:"project_billing_visibility"`
 	ProjectMetadataChecklist           types.String      `tfsdk:"project_metadata_checklist"`
 	ProjectSlugTemplate                types.String      `tfsdk:"project_slug_template"`
 	ProjectsCount                      types.Int64       `tfsdk:"projects_count"`
@@ -393,6 +394,8 @@ func (model *StructureCustomerModel) CopyFrom(ctx context.Context, apiResp Struc
 	model.PhoneNumber = common.StringPointerValue(apiResp.PhoneNumber)
 
 	model.Postal = common.StringPointerValue(apiResp.Postal)
+
+	model.ProjectBillingVisibility = common.StringPointerValue(apiResp.ProjectBillingVisibility)
 
 	model.ProjectMetadataChecklist = common.StringPointerValue(apiResp.ProjectMetadataChecklist)
 

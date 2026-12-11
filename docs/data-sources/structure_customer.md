@@ -45,7 +45,7 @@ Structure Customer data source - lookup by name or UUID
 - `default_affiliations` (Attributes List) Affiliations offered to project creators of this organization. (see [below for nested schema](#nestedatt--default_affiliations))
 - `default_tax_percent` (String) Default Tax Percent
 - `description` (String) Description
-- `display_billing_info_in_projects` (Boolean) Display Billing Info In Projects
+- `display_billing_info_in_projects` (Boolean) Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.
 - `display_name` (String) Display name of the organization (includes native name if available)
 - `domain` (String) Domain
 - `email` (String) Email
@@ -71,6 +71,7 @@ Structure Customer data source - lookup by name or UUID
 - `payment_profiles` (Attributes List) Payment Profiles (see [below for nested schema](#nestedatt--payment_profiles))
 - `phone_number` (String) Phone Number
 - `postal` (String) Postal
+- `project_billing_visibility` (String) Who among a project's own users sees its costs and credit. Organization roles are not affected.
 - `project_metadata_checklist` (String) Checklist to be used for project metadata validation in this organization
 - `project_slug_template` (String) Template for project slugs. Supports: {customer_slug}, {project_name}, {year}, {month}, {counter}, {counter_padded}. Default: slugified project name
 - `projects_count` (Number) Number of projects in this organization

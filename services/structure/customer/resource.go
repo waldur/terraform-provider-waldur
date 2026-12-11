@@ -332,7 +332,7 @@ func (r *StructureCustomerResource) Schema(ctx context.Context, req resource.Sch
 				PlanModifiers: []planmodifier.Bool{
 
 					boolplanmodifier.UseStateForUnknown(),
-				}, MarkdownDescription: "Display Billing Info In Projects"},
+				}, MarkdownDescription: "Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers."},
 			"display_name": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
@@ -644,6 +644,13 @@ func (r *StructureCustomerResource) Schema(ctx context.Context, req resource.Sch
 
 					stringplanmodifier.UseStateForUnknown(),
 				}, MarkdownDescription: "Postal"},
+			"project_billing_visibility": schema.StringAttribute{
+				Optional: true,
+				Computed: true,
+				PlanModifiers: []planmodifier.String{
+
+					stringplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Who among a project's own users sees its costs and credit. Organization roles are not affected."},
 			"project_metadata_checklist": schema.StringAttribute{
 				Optional: true,
 				Computed: true,
@@ -980,6 +987,10 @@ func (r *StructureCustomerResource) Create(ctx context.Context, req resource.Cre
 
 		requestBody.Postal = data.Postal.ValueStringPointer()
 	}
+	if !data.ProjectBillingVisibility.IsNull() && !data.ProjectBillingVisibility.IsUnknown() {
+
+		requestBody.ProjectBillingVisibility = data.ProjectBillingVisibility.ValueStringPointer()
+	}
 	if !data.ProjectMetadataChecklist.IsNull() && !data.ProjectMetadataChecklist.IsUnknown() {
 
 		requestBody.ProjectMetadataChecklist = data.ProjectMetadataChecklist.ValueStringPointer()
@@ -1253,6 +1264,11 @@ func (r *StructureCustomerResource) Update(ctx context.Context, req resource.Upd
 		anyChanges = true
 
 		requestBody.Postal = data.Postal.ValueStringPointer()
+	}
+	if !data.ProjectBillingVisibility.IsNull() && !data.ProjectBillingVisibility.IsUnknown() && !data.ProjectBillingVisibility.Equal(state.ProjectBillingVisibility) {
+		anyChanges = true
+
+		requestBody.ProjectBillingVisibility = data.ProjectBillingVisibility.ValueStringPointer()
 	}
 	if !data.ProjectMetadataChecklist.IsNull() && !data.ProjectMetadataChecklist.IsUnknown() && !data.ProjectMetadataChecklist.Equal(state.ProjectMetadataChecklist) {
 		anyChanges = true

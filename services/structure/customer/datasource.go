@@ -136,7 +136,7 @@ func (d *StructureCustomerDataSource) Schema(ctx context.Context, req datasource
 			"description": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Description"},
 			"display_billing_info_in_projects": schema.BoolAttribute{
-				Computed: true, MarkdownDescription: "Display Billing Info In Projects"},
+				Computed: true, MarkdownDescription: "Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers."},
 			"display_name": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Display name of the organization (includes native name if available)"},
 			"domain": schema.StringAttribute{
@@ -249,6 +249,8 @@ func (d *StructureCustomerDataSource) Schema(ctx context.Context, req datasource
 				Computed: true, MarkdownDescription: "Phone Number"},
 			"postal": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Postal"},
+			"project_billing_visibility": schema.StringAttribute{
+				Computed: true, MarkdownDescription: "Who among a project's own users sees its costs and credit. Organization roles are not affected."},
 			"project_metadata_checklist": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Checklist to be used for project metadata validation in this organization"},
 			"project_slug_template": schema.StringAttribute{

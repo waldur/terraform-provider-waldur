@@ -117,6 +117,8 @@ type StructureProjectResponse struct {
 
 	CustomerGracePeriodDays *int64 `json:"customer_grace_period_days,omitempty" tfsdk:"customer_grace_period_days"`
 
+	CustomerProjectBillingVisibility *string `json:"customer_project_billing_visibility,omitempty" tfsdk:"customer_project_billing_visibility"`
+
 	CustomerSlug *string `json:"customer_slug,omitempty" tfsdk:"customer_slug"`
 
 	Description *string `json:"description,omitempty" tfsdk:"description"`

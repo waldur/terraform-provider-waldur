@@ -273,13 +273,19 @@ func (r *StructureProjectResource) Schema(ctx context.Context, req resource.Sche
 				PlanModifiers: []planmodifier.Bool{
 
 					boolplanmodifier.UseStateForUnknown(),
-				}, MarkdownDescription: "Customer Display Billing Info In Projects"},
+				}, MarkdownDescription: "Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs."},
 			"customer_grace_period_days": schema.Int64Attribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.Int64{
 
 					int64planmodifier.UseStateForUnknown(),
 				}, MarkdownDescription: "Grace period days set at the customer (organization) level. Used as default when project-level is not set."},
+			"customer_project_billing_visibility": schema.StringAttribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.String{
+
+					stringplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Who among a project's own users sees its costs and credit. Organization roles are not affected."},
 			"customer_slug": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{

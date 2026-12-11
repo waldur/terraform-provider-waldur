@@ -44,7 +44,7 @@ resource "waldur_structure_customer" "example" {
 - `country` (String) Country code (ISO 3166-1 alpha-2)
 - `default_tax_percent` (String) Default Tax Percent
 - `description` (String) Description
-- `display_billing_info_in_projects` (Boolean) Display Billing Info In Projects
+- `display_billing_info_in_projects` (Boolean) Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.
 - `domain` (String) Domain
 - `email` (String) Email
 - `grace_period_days` (Number) Number of extra days after project end date before resources are terminated
@@ -62,6 +62,7 @@ resource "waldur_structure_customer" "example" {
 - `parish` (String) Parish
 - `phone_number` (String) Phone Number
 - `postal` (String) Postal
+- `project_billing_visibility` (String) Who among a project's own users sees its costs and credit. Organization roles are not affected.
 - `project_metadata_checklist` (String) Checklist to be used for project metadata validation in this organization
 - `project_slug_template` (String) Template for project slugs. Supports: {customer_slug}, {project_name}, {year}, {month}, {counter}, {counter_padded}. Default: slugified project name
 - `registration_code` (String) Registration Code
