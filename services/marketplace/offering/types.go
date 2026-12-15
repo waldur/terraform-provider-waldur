@@ -168,6 +168,8 @@ type MarketplaceOfferingResponse struct {
 
 	UserHasOfferingUser *bool `json:"user_has_offering_user,omitempty" tfsdk:"user_has_offering_user"`
 
+	UserUsesOffering *bool `json:"user_uses_offering,omitempty" tfsdk:"user_uses_offering"`
+
 	VendorDetails *string `json:"vendor_details,omitempty" tfsdk:"vendor_details"`
 }
 

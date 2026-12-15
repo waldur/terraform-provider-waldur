@@ -56,6 +56,7 @@ type MarketplaceOfferingFiltersModel struct {
 	Type                    types.String `tfsdk:"type"`
 	UserHasConsent          types.Bool   `tfsdk:"user_has_consent"`
 	UserHasOfferingUser     types.Bool   `tfsdk:"user_has_offering_user"`
+	UserUsesOffering        types.Bool   `tfsdk:"user_uses_offering"`
 	UuidList                types.String `tfsdk:"uuid_list"`
 }
 
@@ -234,7 +235,11 @@ func (m *MarketplaceOfferingFiltersModel) GetSchema() schema.SingleNestedAttribu
 			},
 			"user_has_offering_user": schema.BoolAttribute{
 				Optional:            true,
-				MarkdownDescription: "User Has Offering User",
+				MarkdownDescription: "User Has Offering User. Deprecated, use user_uses_offering.",
+			},
+			"user_uses_offering": schema.BoolAttribute{
+				Optional:            true,
+				MarkdownDescription: "User uses offering",
 			},
 			"uuid_list": schema.StringAttribute{
 				Optional:            true,
@@ -325,6 +330,7 @@ type MarketplaceOfferingModel struct {
 	Url                        types.String `tfsdk:"url"`
 	UserHasConsent             types.Bool   `tfsdk:"user_has_consent"`
 	UserHasOfferingUser        types.Bool   `tfsdk:"user_has_offering_user"`
+	UserUsesOffering           types.Bool   `tfsdk:"user_uses_offering"`
 	VendorDetails              types.String `tfsdk:"vendor_details"`
 }
 
@@ -1393,6 +1399,8 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 	model.UserHasConsent = types.BoolPointerValue(apiResp.UserHasConsent)
 
 	model.UserHasOfferingUser = types.BoolPointerValue(apiResp.UserHasOfferingUser)
+
+	model.UserUsesOffering = types.BoolPointerValue(apiResp.UserUsesOffering)
 
 	model.VendorDetails = common.StringPointerValue(apiResp.VendorDetails)
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15
+
+### Added
+
+- `marketplace_offering`: new attribute `user_uses_offering`
+
 ## 2026-12-11
 
 ### Added

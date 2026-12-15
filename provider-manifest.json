@@ -3561,6 +3561,13 @@
           "computed": true
         },
         {
+          "name": "user_uses_offering",
+          "type": "types.Bool",
+          "required": false,
+          "optional": false,
+          "computed": true
+        },
+        {
           "name": "vendor_details",
           "type": "types.String",
           "required": false,

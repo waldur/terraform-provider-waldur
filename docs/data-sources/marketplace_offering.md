@@ -100,7 +100,8 @@ Marketplace Offering data source - lookup by name or UUID
 - `type` (String) Type
 - `url` (String) Url
 - `user_has_consent` (Boolean) User Has Consent
-- `user_has_offering_user` (Boolean) User Has Offering User
+- `user_has_offering_user` (Boolean) Deprecated, use user_uses_offering.
+- `user_uses_offering` (Boolean) Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.
 - `vendor_details` (String) Vendor Details
 
 <a id="nestedatt--filters"></a>
@@ -149,7 +150,8 @@ Optional:
 - `tags_and` (String) Tag UUIDs with AND logic (comma-separated)
 - `type` (String) Offering type
 - `user_has_consent` (Boolean) User Has Consent
-- `user_has_offering_user` (Boolean) User Has Offering User
+- `user_has_offering_user` (Boolean) User Has Offering User. Deprecated, use user_uses_offering.
+- `user_uses_offering` (Boolean) User uses offering
 - `uuid_list` (String) Comma-separated offering UUIDs
 
 

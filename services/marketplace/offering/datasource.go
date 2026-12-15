@@ -1301,7 +1301,9 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 			"user_has_consent": schema.BoolAttribute{
 				Computed: true, MarkdownDescription: "User Has Consent"},
 			"user_has_offering_user": schema.BoolAttribute{
-				Computed: true, MarkdownDescription: "User Has Offering User"},
+				Computed: true, MarkdownDescription: "Deprecated, use user_uses_offering."},
+			"user_uses_offering": schema.BoolAttribute{
+				Computed: true, MarkdownDescription: "Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user."},
 			"vendor_details": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Vendor Details"},
 		},
