@@ -758,7 +758,7 @@ func (r *MarketplaceResourceResource) Schema(ctx context.Context, req resource.S
 								int64planmodifier.UseStateForUnknown(),
 							}, MarkdownDescription: "The conversion factor from backend units to measured_unit",
 							Validators: []validator.Int64{
-								int64validator.AtLeast(-2147483648),
+								int64validator.AtLeast(1),
 								int64validator.AtMost(2147483647),
 							}},
 						"uuid": schema.StringAttribute{
