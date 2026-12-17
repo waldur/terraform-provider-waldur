@@ -1876,7 +1876,7 @@ func (r *MarketplaceResourceResource) Schema(ctx context.Context, req resource.S
 				PlanModifiers: []planmodifier.Bool{
 
 					boolplanmodifier.UseStateForUnknown(),
-				}, MarkdownDescription: "Check if the current user needs to re-consent for this resource's offering."},
+				}, MarkdownDescription: "Whether the current user is on the resource's project team and has not accepted the offering's current Terms of Service."},
 			"username": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{

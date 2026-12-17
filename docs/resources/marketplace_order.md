@@ -42,7 +42,7 @@ resource "waldur_marketplace_order" "example" {
 
 ### Optional
 
-- `accepting_terms_of_service` (Boolean) Accepting Terms Of Service
+- `accepting_terms_of_service` (Boolean) Records the orderer's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the order does not need it, and the consent decides whether the provider sees the user's account and whether a remote offering pushes them to the remote project.
 - `attachment` (String) Attachment
 - `attributes` (Map of String) Attributes structure depends on the offering type specified in the parent object. Can also be a generic object for offerings without a specific attributes schema.
 - `backend_id` (String) Backend Id

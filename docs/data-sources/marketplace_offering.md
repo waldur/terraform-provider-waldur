@@ -352,6 +352,7 @@ Read-Only:
 
 Read-Only:
 
+- `backend_id` (String) Backend Id
 - `customers_count` (Number) Number of customers in this organization group
 - `name` (String) Name
 - `parent` (String) Parent
@@ -454,6 +455,7 @@ Read-Only:
 
 Read-Only:
 
+- `backend_id` (String) Backend Id
 - `customers_count` (Number) Number of customers in this organization group
 - `name` (String) Name
 - `parent` (String) Parent

@@ -391,6 +391,8 @@ type StructureCustomerDefaultAffiliationsResponse struct {
 }
 
 type StructureCustomerOrganizationGroupsResponse struct {
+	BackendId *string `json:"backend_id,omitempty" tfsdk:"backend_id"`
+
 	CustomersCount *int64 `json:"customers_count,omitempty" tfsdk:"customers_count"`
 
 	Name *string `json:"name,omitempty" tfsdk:"name"`

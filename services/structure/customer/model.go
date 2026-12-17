@@ -37,6 +37,7 @@ func BillingPriceEstimateType() types.ObjectType {
 }
 func OrganizationGroupType() types.ObjectType {
 	return types.ObjectType{AttrTypes: map[string]attr.Type{
+		"backend_id":      types.StringType,
 		"customers_count": types.Int64Type,
 		"name":            types.StringType,
 		"parent":          types.StringType,

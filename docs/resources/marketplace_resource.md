@@ -129,7 +129,7 @@ resource "waldur_marketplace_resource" "example" {
 - `url` (String) Url
 - `usage_limit_restriction` (String) Which restriction (paused or downscaled) was automatically applied because reported usage reached a component limit. Empty when no such restriction is active. Used so the automatic lift never clears a restriction that was set for another reason.
 - `usage_limit_resumes_at` (String) When the spending limits that restrict the resource reset and the restriction lifts. Empty when no spending limit restricts the resource, when a limit-based component's limit does too, or while a reached total limit holds it: a total never resets, so the restriction lifts only when that limit is raised or cleared.
-- `user_requires_reconsent` (Boolean) Check if the current user needs to re-consent for this resource's offering.
+- `user_requires_reconsent` (Boolean) Whether the current user is on the resource's project team and has not accepted the offering's current Terms of Service.
 - `username` (String) Username
 
 <a id="nestedblock--timeouts"></a>

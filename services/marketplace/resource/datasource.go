@@ -734,7 +734,7 @@ func (d *MarketplaceResourceDataSource) Schema(ctx context.Context, req datasour
 				CustomType: timetypes.RFC3339Type{},
 				Computed:   true, MarkdownDescription: "When the spending limits that restrict the resource reset and the restriction lifts. Empty when no spending limit restricts the resource, when a limit-based component's limit does too, or while a reached total limit holds it: a total never resets, so the restriction lifts only when that limit is raised or cleared."},
 			"user_requires_reconsent": schema.BoolAttribute{
-				Computed: true, MarkdownDescription: "Check if the current user needs to re-consent for this resource's offering."},
+				Computed: true, MarkdownDescription: "Whether the current user is on the resource's project team and has not accepted the offering's current Terms of Service."},
 			"username": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Username"},
 		},

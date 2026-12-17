@@ -188,6 +188,8 @@ func (d *StructureCustomerDataSource) Schema(ctx context.Context, req datasource
 			"organization_groups": schema.ListNestedAttribute{
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"backend_id": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "Backend Id"},
 						"customers_count": schema.Int64Attribute{
 							Computed: true, MarkdownDescription: "Number of customers in this organization group"},
 						"name": schema.StringAttribute{

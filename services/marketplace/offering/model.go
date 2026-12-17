@@ -668,6 +668,7 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 
 	if apiResp.OrganizationGroups != nil {
 		valOrganizationGroups, diagsOrganizationGroups := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: map[string]attr.Type{
+			"backend_id":      types.StringType,
 			"customers_count": types.Int64Type,
 			"name":            types.StringType,
 			"parent":          types.StringType,
@@ -680,6 +681,7 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 		model.OrganizationGroups = valOrganizationGroups
 	} else {
 		model.OrganizationGroups = types.ListNull(types.ObjectType{AttrTypes: map[string]attr.Type{
+			"backend_id":      types.StringType,
 			"customers_count": types.Int64Type,
 			"name":            types.StringType,
 			"parent":          types.StringType,
@@ -793,6 +795,7 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 			"max_amount":    types.Int64Type,
 			"name":          types.StringType,
 			"organization_groups": types.ListType{ElemType: types.ObjectType{AttrTypes: map[string]attr.Type{
+				"backend_id":      types.StringType,
 				"customers_count": types.Int64Type,
 				"name":            types.StringType,
 				"parent":          types.StringType,
@@ -840,6 +843,7 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 			"max_amount":    types.Int64Type,
 			"name":          types.StringType,
 			"organization_groups": types.ListType{ElemType: types.ObjectType{AttrTypes: map[string]attr.Type{
+				"backend_id":      types.StringType,
 				"customers_count": types.Int64Type,
 				"name":            types.StringType,
 				"parent":          types.StringType,

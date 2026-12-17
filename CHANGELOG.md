@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17
+
+### Added
+
+- `marketplace_offering`: new attribute `organization_groups.backend_id`
+- `marketplace_offering`: new attribute `plans.organization_groups.backend_id`
+- `structure_customer`: new attribute `organization_groups.backend_id`
+
 ## 2026-12-15
 
 ### Added

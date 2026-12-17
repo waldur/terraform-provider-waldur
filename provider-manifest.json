@@ -1336,6 +1336,13 @@
           "computed": true,
           "attributes": [
             {
+              "name": "backend_id",
+              "type": "types.String",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
               "name": "customers_count",
               "type": "types.Int64",
               "required": false,
@@ -1798,6 +1805,13 @@
               "optional": false,
               "computed": true,
               "attributes": [
+                {
+                  "name": "backend_id",
+                  "type": "types.String",
+                  "required": false,
+                  "optional": false,
+                  "computed": true
+                },
                 {
                   "name": "customers_count",
                   "type": "types.Int64",
@@ -10607,6 +10621,13 @@
           "optional": false,
           "computed": true,
           "attributes": [
+            {
+              "name": "backend_id",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            },
             {
               "name": "customers_count",
               "type": "types.Int64",

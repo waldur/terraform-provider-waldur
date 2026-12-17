@@ -68,7 +68,7 @@ func (r *MarketplaceOrderResource) Schema(ctx context.Context, req resource.Sche
 				PlanModifiers: []planmodifier.Bool{
 
 					boolplanmodifier.RequiresReplace(),
-				}, MarkdownDescription: "Accepting Terms Of Service"},
+				}, MarkdownDescription: "Records the orderer's consent to the offering's active Terms of Service. Send true only when the user has seen and accepted them, never as a default of a client or integration: the order does not need it, and the consent decides whether the provider sees the user's account and whether a remote offering pushes them to the remote project."},
 			"activation_price": schema.Float64Attribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.Float64{

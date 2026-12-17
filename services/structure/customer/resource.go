@@ -474,6 +474,13 @@ func (r *StructureCustomerResource) Schema(ctx context.Context, req resource.Sch
 			"organization_groups": schema.ListNestedAttribute{
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"backend_id": schema.StringAttribute{
+							Optional: true,
+							Computed: true,
+							PlanModifiers: []planmodifier.String{
+
+								stringplanmodifier.UseStateForUnknown(),
+							}, MarkdownDescription: "Backend Id"},
 						"customers_count": schema.Int64Attribute{
 							Computed: true,
 							PlanModifiers: []planmodifier.Int64{
