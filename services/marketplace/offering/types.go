@@ -790,6 +790,8 @@ type MarketplaceOfferingPluginOptionsResponse struct {
 
 	SnapshotSizeLimitGb *int64 `json:"snapshot_size_limit_gb,omitempty" tfsdk:"snapshot_size_limit_gb"`
 
+	SoftwareRequestsEnabled *bool `json:"software_requests_enabled,omitempty" tfsdk:"software_requests_enabled"`
+
 	StorageMode *string `json:"storage_mode,omitempty" tfsdk:"storage_mode"`
 
 	SupportsDownscaling *bool `json:"supports_downscaling,omitempty" tfsdk:"supports_downscaling"`
@@ -912,6 +914,8 @@ type MarketplaceOfferingSoftwareCatalogsResponse struct {
 	PackageCount *int64 `json:"package_count,omitempty" tfsdk:"package_count"`
 
 	Partition *MarketplaceOfferingSoftwareCatalogsPartitionResponse `json:"partition,omitempty" tfsdk:"partition"`
+
+	TracksInstallation *bool `json:"tracks_installation,omitempty" tfsdk:"tracks_installation"`
 
 	Uuid *string `json:"uuid,omitempty" tfsdk:"uuid"`
 }

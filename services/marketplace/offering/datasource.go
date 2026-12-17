@@ -970,6 +970,8 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 						Validators: []validator.Int64{
 							int64validator.AtLeast(1),
 						}},
+					"software_requests_enabled": schema.BoolAttribute{
+						Computed: true, MarkdownDescription: "Let signed-in users request installation of software from the offering's Software tab. Off when unset."},
 					"storage_mode": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Storage mode for OpenStack offering"},
 					"supports_downscaling": schema.BoolAttribute{
@@ -1242,6 +1244,8 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 							},
 							Computed: true, MarkdownDescription: "Partition",
 						},
+						"tracks_installation": schema.BoolAttribute{
+							Computed: true, MarkdownDescription: "Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available."},
 						"uuid": schema.StringAttribute{
 							Computed: true, MarkdownDescription: "Uuid"},
 					},

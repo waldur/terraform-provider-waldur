@@ -323,6 +323,8 @@ type NestedSoftwareCatalog struct {
 
 	Partition *NestedSoftwareCatalogPartition `json:"partition,omitempty" tfsdk:"partition"`
 
+	TracksInstallation *bool `json:"tracks_installation,omitempty" tfsdk:"tracks_installation"`
+
 	Uuid *string `json:"uuid,omitempty" tfsdk:"uuid"`
 }
 type NestedSoftwareCatalogCatalog struct {

@@ -2797,6 +2797,13 @@
               "computed": true
             },
             {
+              "name": "software_requests_enabled",
+              "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
               "name": "storage_mode",
               "type": "types.String",
               "required": false,
@@ -3385,6 +3392,13 @@
                   "computed": true
                 }
               ]
+            },
+            {
+              "name": "tracks_installation",
+              "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
             },
             {
               "name": "uuid",

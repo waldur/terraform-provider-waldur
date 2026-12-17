@@ -4,6 +4,13 @@
 
 ### Added
 
+- `marketplace_offering`: new attribute `plugin_options.software_requests_enabled`
+- `marketplace_offering`: new attribute `software_catalogs.tracks_installation`
+
+## 2026-12-17
+
+### Added
+
 - `marketplace_offering`: new attribute `organization_groups.backend_id`
 - `marketplace_offering`: new attribute `plans.organization_groups.backend_id`
 - `structure_customer`: new attribute `organization_groups.backend_id`

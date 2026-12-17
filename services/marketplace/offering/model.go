@@ -989,6 +989,7 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 			"slurm_monitor_cluster_name":                            types.StringType,
 			"slurm_periodic_policy_enabled":                         types.BoolType,
 			"snapshot_size_limit_gb":                                types.Int64Type,
+			"software_requests_enabled":                             types.BoolType,
 			"storage_mode":                                          types.StringType,
 			"supports_downscaling":                                  types.BoolType,
 			"supports_pausing":                                      types.BoolType,
@@ -1127,6 +1128,7 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 			"slurm_monitor_cluster_name":                            types.StringType,
 			"slurm_periodic_policy_enabled":                         types.BoolType,
 			"snapshot_size_limit_gb":                                types.Int64Type,
+			"software_requests_enabled":                             types.BoolType,
 			"storage_mode":                                          types.StringType,
 			"supports_downscaling":                                  types.BoolType,
 			"supports_pausing":                                      types.BoolType,
@@ -1310,7 +1312,8 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 				"qos":            types.StringType,
 				"uuid":           types.StringType,
 			}},
-			"uuid": types.StringType,
+			"tracks_installation": types.BoolType,
+			"uuid":                types.StringType,
 		}}, apiResp.SoftwareCatalogs)
 		diags.Append(diagsSoftwareCatalogs...)
 		model.SoftwareCatalogs = valSoftwareCatalogs
@@ -1334,7 +1337,8 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 				"qos":            types.StringType,
 				"uuid":           types.StringType,
 			}},
-			"uuid": types.StringType,
+			"tracks_installation": types.BoolType,
+			"uuid":                types.StringType,
 		}})
 	}
 

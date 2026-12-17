@@ -594,6 +594,7 @@ Read-Only:
 - `slurm_monitor_cluster_name` (String) Name of the cluster in slurm-monitor (Sonar's cluster name).
 - `slurm_periodic_policy_enabled` (Boolean) Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and raw usage resets for site-agent managed SLURM offerings.
 - `snapshot_size_limit_gb` (Number) Default limit for snapshot size in GB
+- `software_requests_enabled` (Boolean) Let signed-in users request installation of software from the offering's Software tab. Off when unset.
 - `storage_mode` (String) Storage mode for OpenStack offering
 - `supports_downscaling` (Boolean) If set to True, it will be possible to downscale resources
 - `supports_pausing` (Boolean) If set to True, it will be possible to pause resources
@@ -687,6 +688,7 @@ Read-Only:
 - `enabled_cpu_microarchitectures` (List of String) List of enabled CPU microarchitectures: ['generic', 'zen3']
 - `package_count` (Number) Package Count
 - `partition` (Attributes) Partition (see [below for nested schema](#nestedatt--software_catalogs--partition))
+- `tracks_installation` (Boolean) Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.
 - `uuid` (String) Uuid
 
 <a id="nestedatt--software_catalogs--catalog"></a>
