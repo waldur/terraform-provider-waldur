@@ -46,6 +46,8 @@ type MarketplaceResourceResponse struct {
 
 	CustomerSlug *string `json:"customer_slug,omitempty" tfsdk:"customer_slug"`
 
+	DeliveryProblems *[]common.DeliveryProblem `json:"delivery_problems,omitempty" tfsdk:"delivery_problems"`
+
 	Description *string `json:"description,omitempty" tfsdk:"description"`
 
 	DisplayLimits map[string]float64 `json:"display_limits,omitempty" tfsdk:"display_limits"`
@@ -201,6 +203,12 @@ type MarketplaceResourceApiKeyCountsResponse struct {
 }
 
 type MarketplaceResourceAttributesResponse struct {
+}
+
+type MarketplaceResourceDeliveryProblemsResponse struct {
+	Problem *string `json:"problem,omitempty" tfsdk:"problem"`
+
+	Reason *string `json:"reason,omitempty" tfsdk:"reason"`
 }
 
 type MarketplaceResourceDisplayLimitsResponse struct {

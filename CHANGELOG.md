@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19
+
+### Added
+
+- `marketplace_resource`: new attribute `delivery_problems`
+
 ## 2026-12-17
 
 ### Added

@@ -64,6 +64,20 @@ func (d *MarketplaceResourceDataSource) Schema(ctx context.Context, req datasour
 				Computed: true, MarkdownDescription: "Category Uuid"},
 			"customer_slug": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Customer Slug"},
+			"delivery_problems": schema.ListNestedAttribute{
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"problem": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "Problem",
+							Validators: []validator.String{
+								stringvalidator.OneOf("flags_not_applied", "never_confirmed"),
+							}},
+						"reason": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "Reason"},
+					},
+				},
+				Computed: true, MarkdownDescription: "Delivery Problems",
+			},
 			"description": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Description"},
 			"display_limits": schema.MapAttribute{

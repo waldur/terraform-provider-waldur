@@ -21,6 +21,12 @@ func AccountSettingType() types.ObjectType {
 		"value":     types.StringType,
 	}}
 }
+func DeliveryProblemType() types.ObjectType {
+	return types.ObjectType{AttrTypes: map[string]attr.Type{
+		"problem": types.StringType,
+		"reason":  types.StringType,
+	}}
+}
 func NestedEndpointType() types.ObjectType {
 	return types.ObjectType{AttrTypes: map[string]attr.Type{
 		"name": types.StringType,
@@ -473,6 +479,7 @@ type MarketplaceResourceModel struct {
 	CategoryIcon               types.String      `tfsdk:"category_icon"`
 	CategoryUuid               types.String      `tfsdk:"category_uuid"`
 	CustomerSlug               types.String      `tfsdk:"customer_slug"`
+	DeliveryProblems           types.List        `tfsdk:"delivery_problems"`
 	Description                types.String      `tfsdk:"description"`
 	DisplayLimits              types.Map         `tfsdk:"display_limits"`
 	Downscaled                 types.Bool        `tfsdk:"downscaled"`
@@ -581,6 +588,14 @@ func (model *MarketplaceResourceModel) CopyFrom(ctx context.Context, apiResp Mar
 	model.CategoryUuid = common.StringPointerValue(apiResp.CategoryUuid)
 
 	model.CustomerSlug = common.StringPointerValue(apiResp.CustomerSlug)
+
+	if apiResp.DeliveryProblems != nil {
+		valDeliveryProblems, diagsDeliveryProblems := types.ListValueFrom(ctx, DeliveryProblemType(), apiResp.DeliveryProblems)
+		diags.Append(diagsDeliveryProblems...)
+		model.DeliveryProblems = valDeliveryProblems
+	} else {
+		model.DeliveryProblems = types.ListNull(DeliveryProblemType())
+	}
 
 	model.Description = common.StringPointerValue(apiResp.Description)
 

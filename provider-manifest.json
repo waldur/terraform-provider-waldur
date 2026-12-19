@@ -4394,6 +4394,29 @@
           "computed": true
         },
         {
+          "name": "delivery_problems",
+          "type": "types.List\u003cobject\u003e",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "attributes": [
+            {
+              "name": "problem",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            },
+            {
+              "name": "reason",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            }
+          ]
+        },
+        {
           "name": "description",
           "type": "types.String",
           "required": false,

@@ -114,6 +114,12 @@ type BasePublicPlanPrices struct {
 type BasePublicPlanQuotas struct {
 }
 
+type DeliveryProblem struct {
+	Problem *string `json:"problem,omitempty" tfsdk:"problem"`
+
+	Reason *string `json:"reason,omitempty" tfsdk:"reason"`
+}
+
 type NestedCampaign struct {
 	Description *string `json:"description,omitempty" tfsdk:"description"`
 

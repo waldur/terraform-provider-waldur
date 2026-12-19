@@ -29,6 +29,7 @@ Marketplace Resource data source - lookup by name or UUID
 - `category_icon` (String) Category Icon
 - `category_uuid` (String) Category Uuid
 - `customer_slug` (String) Customer Slug
+- `delivery_problems` (Attributes List) Delivery Problems (see [below for nested schema](#nestedatt--delivery_problems))
 - `description` (String) Description
 - `display_limits` (Map of Number) Resource option values shown as the limits of usage-based components. Display only: not stored in limits, billed or enforced.
 - `downscaled` (Boolean) Downscaled
@@ -156,6 +157,15 @@ Optional:
 - `usage_based` (Boolean) Filter by usage-based offerings
 - `visible_to_providers` (Boolean) Include only resources visible to service providers
 - `visible_to_username` (String) Visible to username
+
+
+<a id="nestedatt--delivery_problems"></a>
+### Nested Schema for `delivery_problems`
+
+Read-Only:
+
+- `problem` (String) Problem
+- `reason` (String) Reason
 
 
 <a id="nestedatt--endpoints"></a>

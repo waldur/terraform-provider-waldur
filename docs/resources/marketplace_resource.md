@@ -62,6 +62,7 @@ resource "waldur_marketplace_resource" "example" {
 - `category_icon` (String) Category Icon
 - `category_uuid` (String) Category Uuid
 - `customer_slug` (String) Customer Slug
+- `delivery_problems` (Attributes List) Delivery Problems (see [below for nested schema](#nestedatt--delivery_problems))
 - `description` (String) Description
 - `display_limits` (Map of Number) Resource option values shown as the limits of usage-based components. Display only: not stored in limits, billed or enforced.
 - `effective_id` (String) Effective Id
@@ -140,6 +141,15 @@ Optional:
 - `create` (String) A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 - `delete` (String) A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
 - `update` (String) A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+
+
+<a id="nestedatt--delivery_problems"></a>
+### Nested Schema for `delivery_problems`
+
+Optional:
+
+- `problem` (String) Problem
+- `reason` (String) Reason
 
 
 <a id="nestedatt--endpoints"></a>
