@@ -108,7 +108,7 @@ Optional:
 - `contact_details` (String) Contact details
 - `current_user_has_project_create_permission` (Boolean) Return a list of customers where current user has project create permission.
 - `current_user_has_role` (String) Multiple values may be separated by commas.
-- `has_resources` (String) Filter by customers with resources.
+- `has_resources` (Boolean) Filter by customers with resources.
 - `is_call_managing_organization` (Boolean) Filter by customers that are call managing organizations.
 - `is_service_provider` (Boolean) Filter by customers that are service providers.
 - `name` (String) Name

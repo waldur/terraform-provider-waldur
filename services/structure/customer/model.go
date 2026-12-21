@@ -77,7 +77,7 @@ type StructureCustomerFiltersModel struct {
 	ContactDetails                        types.String `tfsdk:"contact_details"`
 	CurrentUserHasProjectCreatePermission types.Bool   `tfsdk:"current_user_has_project_create_permission"`
 	CurrentUserHasRole                    types.String `tfsdk:"current_user_has_role"`
-	HasResources                          types.String `tfsdk:"has_resources"`
+	HasResources                          types.Bool   `tfsdk:"has_resources"`
 	IsCallManagingOrganization            types.Bool   `tfsdk:"is_call_managing_organization"`
 	IsServiceProvider                     types.Bool   `tfsdk:"is_service_provider"`
 	Name                                  types.String `tfsdk:"name"`
@@ -130,7 +130,7 @@ func (m *StructureCustomerFiltersModel) GetSchema() schema.SingleNestedAttribute
 				Optional:            true,
 				MarkdownDescription: "Multiple values may be separated by commas.",
 			},
-			"has_resources": schema.StringAttribute{
+			"has_resources": schema.BoolAttribute{
 				Optional:            true,
 				MarkdownDescription: "Filter by customers with resources.",
 			},
