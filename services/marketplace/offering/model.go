@@ -323,9 +323,6 @@ type MarketplaceOfferingModel struct {
 	SupplierDetails            types.Object `tfsdk:"supplier_details"`
 	Tags                       types.Set    `tfsdk:"tags"`
 	Thumbnail                  types.String `tfsdk:"thumbnail"`
-	TotalCost                  types.Int64  `tfsdk:"total_cost"`
-	TotalCostEstimated         types.Int64  `tfsdk:"total_cost_estimated"`
-	TotalCustomers             types.Int64  `tfsdk:"total_customers"`
 	Type                       types.String `tfsdk:"type"`
 	Url                        types.String `tfsdk:"url"`
 	UserHasConsent             types.Bool   `tfsdk:"user_has_consent"`
@@ -1393,12 +1390,6 @@ func (model *MarketplaceOfferingModel) CopyFrom(ctx context.Context, apiResp Mar
 	}
 
 	model.Thumbnail = common.StringPointerValue(apiResp.Thumbnail)
-
-	model.TotalCost = types.Int64PointerValue(apiResp.TotalCost)
-
-	model.TotalCostEstimated = types.Int64PointerValue(apiResp.TotalCostEstimated)
-
-	model.TotalCustomers = types.Int64PointerValue(apiResp.TotalCustomers)
 
 	model.Type = common.StringPointerValue(apiResp.Type)
 

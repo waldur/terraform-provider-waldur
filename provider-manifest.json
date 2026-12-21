@@ -3540,27 +3540,6 @@
           "computed": true
         },
         {
-          "name": "total_cost",
-          "type": "types.Int64",
-          "required": false,
-          "optional": false,
-          "computed": true
-        },
-        {
-          "name": "total_cost_estimated",
-          "type": "types.Int64",
-          "required": false,
-          "optional": false,
-          "computed": true
-        },
-        {
-          "name": "total_customers",
-          "type": "types.Int64",
-          "required": false,
-          "optional": false,
-          "computed": true
-        },
-        {
           "name": "type",
           "type": "types.String",
           "required": false,

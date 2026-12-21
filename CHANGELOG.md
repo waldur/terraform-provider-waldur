@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-21
+
+### ⚠️ Breaking changes
+
+- `marketplace_offering`: removed attribute `total_cost_estimated`
+- `marketplace_offering`: removed attribute `total_cost`
+- `marketplace_offering`: removed attribute `total_customers`
+
 ## 2026-12-19
 
 ### Added

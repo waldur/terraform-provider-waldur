@@ -154,12 +154,6 @@ type MarketplaceOfferingResponse struct {
 
 	Thumbnail *string `json:"thumbnail,omitempty" tfsdk:"thumbnail"`
 
-	TotalCost *int64 `json:"total_cost,omitempty" tfsdk:"total_cost"`
-
-	TotalCostEstimated *int64 `json:"total_cost_estimated,omitempty" tfsdk:"total_cost_estimated"`
-
-	TotalCustomers *int64 `json:"total_customers,omitempty" tfsdk:"total_customers"`
-
 	Type *string `json:"type,omitempty" tfsdk:"type"`
 
 	Url *string `json:"url,omitempty" tfsdk:"url"`

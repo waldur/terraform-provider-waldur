@@ -383,7 +383,7 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 			"offering_group_uuid": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Offering Group Uuid"},
 			"open_for_proposals": schema.BoolAttribute{
-				Computed: true, MarkdownDescription: "Open For Proposals"},
+				Computed: true, MarkdownDescription: "Offering can be requested via a proposal in an active call with an open or upcoming round."},
 			"options": schema.SingleNestedAttribute{
 				Attributes: map[string]schema.Attribute{
 					"options": schema.MapAttribute{
@@ -1296,12 +1296,6 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 			},
 			"thumbnail": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Thumbnail"},
-			"total_cost": schema.Int64Attribute{
-				Computed: true, MarkdownDescription: "Total Cost"},
-			"total_cost_estimated": schema.Int64Attribute{
-				Computed: true, MarkdownDescription: "Total Cost Estimated"},
-			"total_customers": schema.Int64Attribute{
-				Computed: true, MarkdownDescription: "Total Customers"},
 			"type": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Type"},
 			"url": schema.StringAttribute{

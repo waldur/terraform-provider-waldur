@@ -59,7 +59,7 @@ Marketplace Offering data source - lookup by name or UUID
 - `offering_group` (String) Offering Group
 - `offering_group_title` (String) Offering Group Title
 - `offering_group_uuid` (String) Offering Group Uuid
-- `open_for_proposals` (Boolean) Open For Proposals
+- `open_for_proposals` (Boolean) Offering can be requested via a proposal in an active call with an open or upcoming round.
 - `options` (Attributes) Options (see [below for nested schema](#nestedatt--options))
 - `order_count` (Number) Order Count
 - `organization_groups` (Attributes List) Organization Groups (see [below for nested schema](#nestedatt--organization_groups))
@@ -94,9 +94,6 @@ Marketplace Offering data source - lookup by name or UUID
 - `supplier_details` (Attributes) The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors. (see [below for nested schema](#nestedatt--supplier_details))
 - `tags` (Attributes Set) Tags (see [below for nested schema](#nestedatt--tags))
 - `thumbnail` (String) Thumbnail
-- `total_cost` (Number) Total Cost
-- `total_cost_estimated` (Number) Total Cost Estimated
-- `total_customers` (Number) Total Customers
 - `type` (String) Type
 - `url` (String) Url
 - `user_has_consent` (Boolean) User Has Consent
