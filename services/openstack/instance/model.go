@@ -336,6 +336,7 @@ type OpenstackInstanceModel struct {
 	ServerGroup                      types.Object      `tfsdk:"server_group"`
 	StartTime                        timetypes.RFC3339 `tfsdk:"start_time"`
 	State                            types.String      `tfsdk:"state"`
+	StoredUserData                   types.String      `tfsdk:"stored_user_data"`
 	Tenant                           types.String      `tfsdk:"tenant"`
 	TenantUuid                       types.String      `tfsdk:"tenant_uuid"`
 	Url                              types.String      `tfsdk:"url"`
@@ -477,13 +478,15 @@ func (model *OpenstackInstanceModel) CopyFrom(ctx context.Context, apiResp Opens
 
 	model.State = common.StringPointerValue(apiResp.State)
 
+	model.StoredUserData = common.StringPointerValue(apiResp.UserData)
+
 	model.Tenant = common.StringPointerValue(apiResp.Tenant)
 
 	model.TenantUuid = common.StringPointerValue(apiResp.TenantUuid)
 
 	model.Url = common.StringPointerValue(apiResp.Url)
 
-	model.UserData = common.StringPointerValue(apiResp.UserData)
+	model.UserData = common.KeepUntrimmed(model.UserData, apiResp.UserData)
 
 	if apiResp.Volumes != nil {
 		valVolumes, diagsVolumes := types.ListValueFrom(ctx, OpenStackNestedVolumeType(), apiResp.Volumes)

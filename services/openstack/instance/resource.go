@@ -790,6 +790,13 @@ func (r *OpenstackInstanceResource) Schema(ctx context.Context, req resource.Sch
 
 					stringplanmodifier.UseStateForUnknown(),
 				}, MarkdownDescription: "State"},
+			"stored_user_data": schema.StringAttribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.String{
+
+					stringplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "User Data as Waldur stored it. Waldur removes leading and trailing whitespace, so this can differ from user_data by that whitespace.",
+				Sensitive: true},
 			"system_volume_size": schema.Int64Attribute{
 				Required: true,
 				PlanModifiers: []planmodifier.Int64{
@@ -828,9 +835,10 @@ func (r *OpenstackInstanceResource) Schema(ctx context.Context, req resource.Sch
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
 
-					stringplanmodifier.RequiresReplace(),
+					common.RequiresReplaceIfTrimmedDiffers(),
 					stringplanmodifier.UseStateForUnknown(),
-				}, MarkdownDescription: "Cloud-init user data passed to the instance on provisioning. SECURITY: this value is stored and transmitted in plain text — it is kept unencrypted in Waldur's database, forwarded to OpenStack where any process on the instance can read it via the metadata service, and it may appear in logs. Do NOT put unencrypted secrets (passwords, private keys, API tokens) here; reference a secrets manager or inject them through an encrypted channel instead."},
+				}, MarkdownDescription: "Cloud-init user data passed to the instance on provisioning. SECURITY: this value is stored and transmitted in plain text — it is kept unencrypted in Waldur's database, forwarded to OpenStack where any process on the instance can read it via the metadata service, and it may appear in logs. Do NOT put unencrypted secrets (passwords, private keys, API tokens) here; reference a secrets manager or inject them through an encrypted channel instead.",
+				Sensitive: true},
 			"volumes": schema.ListNestedAttribute{
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
@@ -1105,6 +1113,9 @@ func (r *OpenstackInstanceResource) resolveUnknownAttributes(data *OpenstackInst
 	if data.State.IsUnknown() {
 		data.State = types.StringNull()
 	}
+	if data.StoredUserData.IsUnknown() {
+		data.StoredUserData = types.StringNull()
+	}
 	if data.SystemVolumeSize.IsUnknown() {
 		data.SystemVolumeSize = types.Int64Null()
 	}
@@ -1219,8 +1230,23 @@ func (r *OpenstackInstanceResource) Create(ctx context.Context, req resource.Cre
 	// Wait for the order to reach a terminal state (done/erred)
 	finalOrder, err := common.WaitForOrder(ctx, r.client.Client, *orderRes.Uuid, timeout)
 	if err != nil {
+		// Keep the order with the half-created resource: Waldur may still finish it,
+		// and the next refresh then adopts the resource instead of ordering it again.
+		resp.Diagnostics.Append(resp.Private.SetKey(ctx, common.PendingOrderKey, common.EncodePendingOrder(*orderRes.Uuid))...)
 		resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
-		resp.Diagnostics.AddError("Order Failed", err.Error())
+		// Attributes only the finished resource can fill are saved as null, not unknown.
+		resp.Diagnostics.Append(common.NullUnknownValues(&resp.State)...)
+		if common.IsWaitTimeout(err) {
+			// Only the wait ran out: a warning, so the entry is not tainted and the
+			// next refresh adopts the resource as it is.
+			resp.Diagnostics.AddWarning(
+				"Order Still Running",
+				fmt.Sprintf("Waldur is still running order %s for this Openstack Instance. "+
+					"The resource will be picked up on the next refresh.", *orderRes.Uuid),
+			)
+			return
+		}
+		resp.Diagnostics.AddError("Order Failed", fmt.Sprintf("Order %s: %s", *orderRes.Uuid, err))
 		return
 	}
 
@@ -1260,6 +1286,51 @@ func (r *OpenstackInstanceResource) Read(ctx context.Context, req resource.ReadR
 
 	// Call Waldur API to read resource
 
+	// A create that stopped waiting for its order (see resource_create) left no
+	// resource UUID. Adopt the resource once Waldur has finished the order; keep the
+	// entry while the order runs; drop it if the order failed, so it is created anew.
+	if data.UUID.IsNull() || data.UUID.ValueString() == "" {
+		pending, diags := req.Private.GetKey(ctx, common.PendingOrderKey)
+		resp.Diagnostics.Append(diags...)
+		if orderUUID := common.DecodePendingOrder(pending); orderUUID != "" {
+			order, err := common.GetOrder(ctx, r.client.Client, orderUUID)
+			if err != nil {
+				if IsNotFoundError(err) {
+					resp.State.RemoveResource(ctx)
+					return
+				}
+				resp.Diagnostics.AddError("Unable to Read Creation Order", err.Error())
+				return
+			}
+			state := common.OrderState(order)
+			switch {
+			case state == "done":
+				uuid := common.ResolveResourceUUID(order)
+				if uuid == "" {
+					resp.Diagnostics.AddError("Resource UUID Missing", fmt.Sprintf("Order %s completed but resource UUID is missing", orderUUID))
+					return
+				}
+				data.UUID = types.StringValue(uuid)
+				resp.Diagnostics.Append(resp.Private.SetKey(ctx, common.PendingOrderKey, nil)...)
+			case common.IsOrderFailed(state):
+				// The entry is dropped so the resource is created anew. An erred order
+				// may have left a resource behind, which Waldur keeps in state Erred.
+				if state == "erred" {
+					resp.Diagnostics.AddWarning("Creation Order Erred", common.ErredOrderDetail(orderUUID, order)+
+						" The entry is removed, so the next apply creates the Openstack Instance again.")
+				}
+				resp.State.RemoveResource(ctx)
+				return
+			default:
+				resp.Diagnostics.AddWarning(
+					"Openstack Instance Still Being Created",
+					fmt.Sprintf("Its creation order %s is %s; the resource is adopted once the order has finished.", orderUUID, state),
+				)
+				return
+			}
+		}
+	}
+
 	apiResp, err := r.client.Get(ctx, data.UUID.ValueString())
 	if err != nil {
 		if IsNotFoundError(err) {
@@ -1293,6 +1364,18 @@ func (r *OpenstackInstanceResource) Update(ctx context.Context, req resource.Upd
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &data)...)
 	resp.Diagnostics.Append(req.State.Get(ctx, &state)...)
 	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	// A create whose order was still running when it returned left no resource
+	// UUID; the next refresh after the order finishes fills it in (see
+	// resource_read). Until then there is nothing to update, and reading "" back
+	// would look like a deleted resource and drop the entry.
+	if state.UUID.IsNull() || state.UUID.ValueString() == "" {
+		resp.Diagnostics.AddError(
+			"Openstack Instance Still Being Created",
+			"Its creation order is still running in Waldur. Retry once the order has finished.",
+		)
 		return
 	}
 
@@ -1419,43 +1502,104 @@ func (r *OpenstackInstanceResource) Delete(ctx context.Context, req resource.Del
 		return
 	}
 
-	// Order-based Delete
-	// OpenStack instances must be stopped before they can be terminated.
-	// We check the runtime_state and stop it if it's not already SHUTOFF.
-	currData, err := r.client.Get(ctx, data.UUID.ValueString())
-	if err == nil && currData.RuntimeState != nil && *currData.RuntimeState == "ACTIVE" {
-		tflog.Info(ctx, "Stopping Openstack instance before deletion", map[string]interface{}{
-			"uuid": data.UUID.ValueString(),
-		})
-		// We ignore the initial stop error; if it fails, Terminate might still fail with 409
-		// which is better than failing early if Stop is temporarily unavailable.
-		_ = r.client.Stop(ctx, data.UUID.ValueString())
-
-		// Wait for the instance to reach a stable OK state after stop.
-		// Waldur will move it to OK with RuntimeState=SHUTOFF.
-		timeout, _ := data.Timeouts.Delete(ctx, common.DefaultDeleteTimeout)
-		_, _ = common.WaitForResource(ctx, func(ctx context.Context) (*OpenstackInstanceResponse, error) {
-			return r.client.Get(ctx, data.UUID.ValueString())
-		}, timeout)
+	// A create that stopped waiting for its order left no resource UUID: take it
+	// from the order, which must have finished before the resource can be terminated.
+	if data.UUID.IsNull() || data.UUID.ValueString() == "" {
+		pending, diags := req.Private.GetKey(ctx, common.PendingOrderKey)
+		resp.Diagnostics.Append(diags...)
+		if orderUUID := common.DecodePendingOrder(pending); orderUUID != "" {
+			order, err := common.GetOrder(ctx, r.client.Client, orderUUID)
+			if err != nil {
+				if IsNotFoundError(err) {
+					return
+				}
+				resp.Diagnostics.AddError("Unable to Read Creation Order", err.Error())
+				return
+			}
+			state := common.OrderState(order)
+			if common.IsOrderFailed(state) {
+				// A rejected or canceled order created nothing. An erred one may have:
+				// Waldur keeps its resource in state Erred.
+				if state == "erred" {
+					resp.Diagnostics.AddWarning("Creation Order Erred", common.ErredOrderDetail(orderUUID, order))
+				}
+				return
+			}
+			if state != "done" {
+				resp.Diagnostics.AddError(
+					"Openstack Instance Still Being Created",
+					fmt.Sprintf("Its creation order %s is %s. Retry once the order has finished.", orderUUID, state),
+				)
+				return
+			}
+			data.UUID = types.StringValue(common.ResolveResourceUUID(order))
+			data.MarketplaceResourceUuid = types.StringPointerValue(order.MarketplaceResourceUuid)
+		}
 	}
 
-	payload := map[string]interface{}{}
-	if !data.DeleteVolumes.IsNull() {
-		payload["delete_volumes"] = data.DeleteVolumes.ValueBool()
-	}
-	if !data.ReleaseFloatingIps.IsNull() {
-		payload["release_floating_ips"] = data.ReleaseFloatingIps.ValueBool()
+	// A previous destroy stopped waiting for its termination order. Resume waiting
+	// for it while it is open: Waldur refuses a second termination until then.
+	orderUUID := ""
+	previous, diags := req.Private.GetKey(ctx, common.TerminationOrderKey)
+	resp.Diagnostics.Append(diags...)
+	if previousUUID := common.DecodePendingOrder(previous); previousUUID != "" {
+		order, err := common.GetOrder(ctx, r.client.Client, previousUUID)
+		if err != nil && !IsNotFoundError(err) {
+			resp.Diagnostics.AddError("Unable to Read Termination Order", err.Error())
+			return
+		}
+		if err == nil {
+			state := common.OrderState(order)
+			if state == "done" {
+				return
+			}
+			if !common.IsOrderFailed(state) {
+				orderUUID = previousUUID
+			}
+		}
+		// A failed or vanished termination order: submit a new one.
 	}
 
-	// Submit termination order
-	resourceID := data.UUID.ValueString()
-	if !data.MarketplaceResourceUuid.IsNull() && !data.MarketplaceResourceUuid.IsUnknown() {
-		resourceID = data.MarketplaceResourceUuid.ValueString()
-	}
-	orderUUID, err := r.client.Terminate(ctx, resourceID, payload)
-	if err != nil {
-		resp.Diagnostics.AddError("Termination Failed", err.Error())
-		return
+	if orderUUID == "" {
+		// Order-based Delete
+		// OpenStack instances must be stopped before they can be terminated.
+		// We check the runtime_state and stop it if it's not already SHUTOFF.
+		currData, err := r.client.Get(ctx, data.UUID.ValueString())
+		if err == nil && currData.RuntimeState != nil && *currData.RuntimeState == "ACTIVE" {
+			tflog.Info(ctx, "Stopping Openstack instance before deletion", map[string]interface{}{
+				"uuid": data.UUID.ValueString(),
+			})
+			// We ignore the initial stop error; if it fails, Terminate might still fail with 409
+			// which is better than failing early if Stop is temporarily unavailable.
+			_ = r.client.Stop(ctx, data.UUID.ValueString())
+
+			// Wait for the instance to reach a stable OK state after stop.
+			// Waldur will move it to OK with RuntimeState=SHUTOFF.
+			timeout, _ := data.Timeouts.Delete(ctx, common.DefaultDeleteTimeout)
+			_, _ = common.WaitForResource(ctx, func(ctx context.Context) (*OpenstackInstanceResponse, error) {
+				return r.client.Get(ctx, data.UUID.ValueString())
+			}, timeout)
+		}
+
+		payload := map[string]interface{}{}
+		if !data.DeleteVolumes.IsNull() {
+			payload["delete_volumes"] = data.DeleteVolumes.ValueBool()
+		}
+		if !data.ReleaseFloatingIps.IsNull() {
+			payload["release_floating_ips"] = data.ReleaseFloatingIps.ValueBool()
+		}
+
+		// Submit termination order
+		resourceID := data.UUID.ValueString()
+		if !data.MarketplaceResourceUuid.IsNull() && !data.MarketplaceResourceUuid.IsUnknown() {
+			resourceID = data.MarketplaceResourceUuid.ValueString()
+		}
+		terminationUUID, err := r.client.Terminate(ctx, resourceID, payload)
+		if err != nil {
+			resp.Diagnostics.AddError("Termination Failed", err.Error())
+			return
+		}
+		orderUUID = terminationUUID
 	}
 
 	// Wait for deletion if order UUID is returned
@@ -1468,6 +1612,10 @@ func (r *OpenstackInstanceResource) Delete(ctx context.Context, req resource.Del
 
 		_, err := common.WaitForOrder(ctx, r.client.Client, orderUUID, timeout)
 		if err != nil {
+			// Kept with the entry whatever stopped the wait (timeout, an API error,
+			// cancellation): the next destroy resumes this order if it is still open,
+			// and submits a new termination only if it failed.
+			resp.Diagnostics.Append(resp.Private.SetKey(ctx, common.TerminationOrderKey, common.EncodePendingOrder(orderUUID))...)
 			resp.Diagnostics.AddError("Termination Order Failed", err.Error())
 			return
 		}

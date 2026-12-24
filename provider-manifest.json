@@ -7891,6 +7891,13 @@
           "computed": true
         },
         {
+          "name": "stored_user_data",
+          "type": "types.String",
+          "required": false,
+          "optional": false,
+          "computed": true
+        },
+        {
           "name": "system_volume_size",
           "type": "types.Int64",
           "required": true,

@@ -58,10 +58,11 @@ Openstack Instance data source - lookup by name or UUID
 - `server_group` (Attributes) Server group for instance scheduling policy (see [below for nested schema](#nestedatt--server_group))
 - `start_time` (String) Start Time
 - `state` (String) State
+- `stored_user_data` (String, Sensitive) User Data as Waldur stored it. Waldur removes leading and trailing whitespace, so this can differ from user_data by that whitespace.
 - `tenant` (String) The OpenStack tenant to create the instance in
 - `tenant_uuid` (String) UUID of the OpenStack tenant
 - `url` (String) Url
-- `user_data` (String) Cloud-init user data passed to the instance on provisioning. SECURITY: this value is stored and transmitted in plain text — it is kept unencrypted in Waldur's database, forwarded to OpenStack where any process on the instance can read it via the metadata service, and it may appear in logs. Do NOT put unencrypted secrets (passwords, private keys, API tokens) here; reference a secrets manager or inject them through an encrypted channel instead.
+- `user_data` (String, Sensitive) Cloud-init user data passed to the instance on provisioning. SECURITY: this value is stored and transmitted in plain text — it is kept unencrypted in Waldur's database, forwarded to OpenStack where any process on the instance can read it via the metadata service, and it may appear in logs. Do NOT put unencrypted secrets (passwords, private keys, API tokens) here; reference a secrets manager or inject them through an encrypted channel instead.
 - `volumes` (Attributes List) List of volumes attached to the instance (see [below for nested schema](#nestedatt--volumes))
 
 <a id="nestedatt--filters"></a>

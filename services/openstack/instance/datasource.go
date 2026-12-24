@@ -355,6 +355,9 @@ func (d *OpenstackInstanceDataSource) Schema(ctx context.Context, req datasource
 				Computed:   true, MarkdownDescription: "Start Time"},
 			"state": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "State"},
+			"stored_user_data": schema.StringAttribute{
+				Computed: true, MarkdownDescription: "User Data as Waldur stored it. Waldur removes leading and trailing whitespace, so this can differ from user_data by that whitespace.",
+				Sensitive: true},
 			"tenant": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "The OpenStack tenant to create the instance in"},
 			"tenant_uuid": schema.StringAttribute{
@@ -362,7 +365,8 @@ func (d *OpenstackInstanceDataSource) Schema(ctx context.Context, req datasource
 			"url": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Url"},
 			"user_data": schema.StringAttribute{
-				Computed: true, MarkdownDescription: "Cloud-init user data passed to the instance on provisioning. SECURITY: this value is stored and transmitted in plain text — it is kept unencrypted in Waldur's database, forwarded to OpenStack where any process on the instance can read it via the metadata service, and it may appear in logs. Do NOT put unencrypted secrets (passwords, private keys, API tokens) here; reference a secrets manager or inject them through an encrypted channel instead."},
+				Computed: true, MarkdownDescription: "Cloud-init user data passed to the instance on provisioning. SECURITY: this value is stored and transmitted in plain text — it is kept unencrypted in Waldur's database, forwarded to OpenStack where any process on the instance can read it via the metadata service, and it may appear in logs. Do NOT put unencrypted secrets (passwords, private keys, API tokens) here; reference a secrets manager or inject them through an encrypted channel instead.",
+				Sensitive: true},
 			"volumes": schema.ListNestedAttribute{
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{

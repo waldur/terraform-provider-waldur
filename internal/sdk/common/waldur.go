@@ -52,6 +52,22 @@ func StringPointerValue(s *string) types.String {
 	return types.StringValue(*s)
 }
 
+// KeepUntrimmed maps a string the API stores with surrounding whitespace removed.
+// It keeps the prior (configured) value when the API value equals it once that
+// whitespace is removed, so a trailing newline does not read as a change after
+// apply. Otherwise, and when there is no prior value (import), it returns the API
+// value, so a real difference shows as drift.
+func KeepUntrimmed(prior types.String, api *string) types.String {
+	stored := ""
+	if api != nil {
+		stored = *api
+	}
+	if !prior.IsNull() && !prior.IsUnknown() && strings.TrimSpace(prior.ValueString()) == strings.TrimSpace(stored) {
+		return prior
+	}
+	return StringPointerValue(api)
+}
+
 // FlexibleNumber is a custom type that can unmarshal from both JSON numbers and strings.
 // This is needed because the Waldur API is inconsistent: some decimal fields are returned
 // as JSON numbers (e.g. 0) and others as quoted strings (e.g. "11.00000").

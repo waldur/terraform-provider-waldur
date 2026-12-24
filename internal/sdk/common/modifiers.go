@@ -2,9 +2,11 @@ package common
 
 import (
 	"context"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -120,4 +122,17 @@ func (m SetElementsFromState) sameKeys(plan, prior types.Object) bool {
 		compared++
 	}
 	return compared > 0
+}
+
+// RequiresReplaceIfTrimmedDiffers replaces the resource when a string the API
+// stores trimmed (trimmed_by_api) changes beyond its surrounding whitespace. A
+// whitespace-only change is an in-place update: the API stores the same value.
+func RequiresReplaceIfTrimmedDiffers() planmodifier.String {
+	return stringplanmodifier.RequiresReplaceIf(
+		func(ctx context.Context, req planmodifier.StringRequest, resp *stringplanmodifier.RequiresReplaceIfFuncResponse) {
+			resp.RequiresReplace = strings.TrimSpace(req.StateValue.ValueString()) != strings.TrimSpace(req.PlanValue.ValueString())
+		},
+		"Changing the value beyond its surrounding whitespace replaces the resource.",
+		"Changing the value beyond its surrounding whitespace replaces the resource.",
+	)
 }

@@ -51,6 +51,10 @@ func (c *OpenstackInstanceClient) Terminate(ctx context.Context, id string, req 
 	if err != nil {
 		return "", err
 	}
+	// Waldur answers {"order_uuid": "..."}; "uuid" is read as a fallback.
+	if uuid, ok := res["order_uuid"].(string); ok && uuid != "" {
+		return uuid, nil
+	}
 	if uuid, ok := res["uuid"].(string); ok {
 		return uuid, nil
 	}

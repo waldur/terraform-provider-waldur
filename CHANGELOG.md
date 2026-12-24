@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24
+
+### Added
+
+- `openstack_instance`: new attribute `stored_user_data`
+
 ## 2026-12-21
 
 ### ⚠️ Breaking changes
