@@ -170,7 +170,14 @@ func (r *MarketplaceOrderResource) Schema(ctx context.Context, req resource.Sche
 						PlanModifiers: []planmodifier.Map{
 
 							mapplanmodifier.UseStateForUnknown(),
-						}, MarkdownDescription: "What the applicant asked for; null for an item the call manager added."},
+						}, MarkdownDescription: "What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering."},
+					"requested_offering_uuid": schema.StringAttribute{
+						Optional: true,
+						Computed: true,
+						PlanModifiers: []planmodifier.String{
+
+							stringplanmodifier.UseStateForUnknown(),
+						}, MarkdownDescription: "The call's offering the resource is awarded on."},
 					"round_name": schema.StringAttribute{
 						Optional: true,
 						Computed: true,

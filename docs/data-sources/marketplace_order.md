@@ -156,7 +156,8 @@ Read-Only:
 - `can_read` (Boolean) Whether the viewer may open the proposal.
 - `proposal_name` (String) Proposal Name
 - `proposal_uuid` (String) Proposal Uuid
-- `requested_limits` (Map of String) What the applicant asked for; null for an item the call manager added.
+- `requested_limits` (Map of String) What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
+- `requested_offering_uuid` (String) The call's offering the resource is awarded on.
 - `round_name` (String) Round Name
 
 

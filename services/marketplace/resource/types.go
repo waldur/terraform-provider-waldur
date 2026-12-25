@@ -36,6 +36,8 @@ type MarketplaceResourceResponse struct {
 
 	Attributes common.JSONStringMap `json:"attributes,omitempty" tfsdk:"attributes"`
 
+	Award *MarketplaceResourceAwardResponse `json:"award,omitempty" tfsdk:"award"`
+
 	BackendId *string `json:"backend_id,omitempty" tfsdk:"backend_id"`
 
 	CanTerminate *bool `json:"can_terminate,omitempty" tfsdk:"can_terminate"`
@@ -203,6 +205,34 @@ type MarketplaceResourceApiKeyCountsResponse struct {
 }
 
 type MarketplaceResourceAttributesResponse struct {
+}
+
+type MarketplaceResourceAwardResponse struct {
+	AwardedLimits common.JSONStringMap `json:"awarded_limits,omitempty" tfsdk:"awarded_limits"`
+
+	CallName *string `json:"call_name,omitempty" tfsdk:"call_name"`
+
+	CallUuid *string `json:"call_uuid,omitempty" tfsdk:"call_uuid"`
+
+	CanRead *bool `json:"can_read,omitempty" tfsdk:"can_read"`
+
+	OpenRunPhase *string `json:"open_run_phase,omitempty" tfsdk:"open_run_phase"`
+
+	ProposalName *string `json:"proposal_name,omitempty" tfsdk:"proposal_name"`
+
+	ProposalUuid *string `json:"proposal_uuid,omitempty" tfsdk:"proposal_uuid"`
+
+	RequestedLimits common.JSONStringMap `json:"requested_limits,omitempty" tfsdk:"requested_limits"`
+
+	RequestedOfferingUuid *string `json:"requested_offering_uuid,omitempty" tfsdk:"requested_offering_uuid"`
+
+	RoundName *string `json:"round_name,omitempty" tfsdk:"round_name"`
+}
+
+type MarketplaceResourceAwardAwardedLimitsResponse struct {
+}
+
+type MarketplaceResourceAwardRequestedLimitsResponse struct {
 }
 
 type MarketplaceResourceDeliveryProblemsResponse struct {
@@ -591,6 +621,8 @@ type MarketplaceResourceOrderInProgressAwardResponse struct {
 	ProposalUuid *string `json:"proposal_uuid,omitempty" tfsdk:"proposal_uuid"`
 
 	RequestedLimits common.JSONStringMap `json:"requested_limits,omitempty" tfsdk:"requested_limits"`
+
+	RequestedOfferingUuid *string `json:"requested_offering_uuid,omitempty" tfsdk:"requested_offering_uuid"`
 
 	RoundName *string `json:"round_name,omitempty" tfsdk:"round_name"`
 }

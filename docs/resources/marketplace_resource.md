@@ -57,6 +57,7 @@ resource "waldur_marketplace_resource" "example" {
 
 - `api_key_counts` (Map of Number) How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.
 - `attributes` (Map of String) Attributes
+- `award` (Attributes) Award (see [below for nested schema](#nestedatt--award))
 - `backend_id` (String) Backend Id
 - `can_terminate` (Boolean) Can Terminate
 - `category_icon` (String) Category Icon
@@ -141,6 +142,23 @@ Optional:
 - `create` (String) A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 - `delete` (String) A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
 - `update` (String) A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+
+
+<a id="nestedatt--award"></a>
+### Nested Schema for `award`
+
+Optional:
+
+- `awarded_limits` (Map of String) What the award grants on the order's offering.
+- `call_name` (String) Call Name
+- `call_uuid` (String) Call Uuid
+- `can_read` (Boolean) Whether the viewer may open the proposal.
+- `open_run_phase` (String) The phase of the proposal's open run, as on the proposal: an extension that was asked for, or the closing with its final report. Null when none is open.
+- `proposal_name` (String) Proposal Name
+- `proposal_uuid` (String) Proposal Uuid
+- `requested_limits` (Map of String) What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
+- `requested_offering_uuid` (String) The call's offering the resource is awarded on.
+- `round_name` (String) Round Name
 
 
 <a id="nestedatt--delivery_problems"></a>
@@ -432,7 +450,8 @@ Optional:
 - `can_read` (Boolean) Whether the viewer may open the proposal.
 - `proposal_name` (String) Proposal Name
 - `proposal_uuid` (String) Proposal Uuid
-- `requested_limits` (Map of String) What the applicant asked for; null for an item the call manager added.
+- `requested_limits` (Map of String) What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
+- `requested_offering_uuid` (String) The call's offering the resource is awarded on.
 - `round_name` (String) Round Name
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25
+
+### Added
+
+- `marketplace_order`: new attribute `award.requested_offering_uuid`
+- `marketplace_resource`: new attribute `award`
+- `marketplace_resource`: new attribute `order_in_progress.award.requested_offering_uuid`
+
 ## 2026-12-24
 
 ### Added

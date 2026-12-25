@@ -54,6 +54,33 @@ func (d *MarketplaceResourceDataSource) Schema(ctx context.Context, req datasour
 			"attributes": schema.MapAttribute{
 				ElementType: types.StringType,
 				Computed:    true, MarkdownDescription: "Attributes"},
+			"award": schema.SingleNestedAttribute{
+				Attributes: map[string]schema.Attribute{
+					"awarded_limits": schema.MapAttribute{
+						ElementType: types.StringType,
+						Computed:    true, MarkdownDescription: "What the award grants on the order's offering."},
+					"call_name": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Call Name"},
+					"call_uuid": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Call Uuid"},
+					"can_read": schema.BoolAttribute{
+						Computed: true, MarkdownDescription: "Whether the viewer may open the proposal."},
+					"open_run_phase": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "The phase of the proposal's open run, as on the proposal: an extension that was asked for, or the closing with its final report. Null when none is open."},
+					"proposal_name": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Proposal Name"},
+					"proposal_uuid": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Proposal Uuid"},
+					"requested_limits": schema.MapAttribute{
+						ElementType: types.StringType,
+						Computed:    true, MarkdownDescription: "What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering."},
+					"requested_offering_uuid": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "The call's offering the resource is awarded on."},
+					"round_name": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "Round Name"},
+				},
+				Computed: true, MarkdownDescription: "Award",
+			},
 			"backend_id": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Backend Id"},
 			"can_terminate": schema.BoolAttribute{
@@ -427,7 +454,9 @@ func (d *MarketplaceResourceDataSource) Schema(ctx context.Context, req datasour
 								Computed: true, MarkdownDescription: "Proposal Uuid"},
 							"requested_limits": schema.MapAttribute{
 								ElementType: types.StringType,
-								Computed:    true, MarkdownDescription: "What the applicant asked for; null for an item the call manager added."},
+								Computed:    true, MarkdownDescription: "What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering."},
+							"requested_offering_uuid": schema.StringAttribute{
+								Computed: true, MarkdownDescription: "The call's offering the resource is awarded on."},
 							"round_name": schema.StringAttribute{
 								Computed: true, MarkdownDescription: "Round Name"},
 						},

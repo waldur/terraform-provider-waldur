@@ -16,14 +16,15 @@ import (
 
 func AwardType() types.ObjectType {
 	return types.ObjectType{AttrTypes: map[string]attr.Type{
-		"awarded_limits":   types.MapType{ElemType: types.StringType},
-		"call_name":        types.StringType,
-		"call_uuid":        types.StringType,
-		"can_read":         types.BoolType,
-		"proposal_name":    types.StringType,
-		"proposal_uuid":    types.StringType,
-		"requested_limits": types.MapType{ElemType: types.StringType},
-		"round_name":       types.StringType,
+		"awarded_limits":          types.MapType{ElemType: types.StringType},
+		"call_name":               types.StringType,
+		"call_uuid":               types.StringType,
+		"can_read":                types.BoolType,
+		"proposal_name":           types.StringType,
+		"proposal_uuid":           types.StringType,
+		"requested_limits":        types.MapType{ElemType: types.StringType},
+		"requested_offering_uuid": types.StringType,
+		"round_name":              types.StringType,
 	}}
 }
 func IssueType() types.ObjectType {

@@ -253,6 +253,8 @@ type MarketplaceOrderAwardResponse struct {
 
 	RequestedLimits common.JSONStringMap `json:"requested_limits,omitempty" tfsdk:"requested_limits"`
 
+	RequestedOfferingUuid *string `json:"requested_offering_uuid,omitempty" tfsdk:"requested_offering_uuid"`
+
 	RoundName *string `json:"round_name,omitempty" tfsdk:"round_name"`
 }
 

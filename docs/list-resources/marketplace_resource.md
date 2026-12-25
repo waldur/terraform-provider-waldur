@@ -24,6 +24,7 @@ description: |-
 
 Optional:
 
+- `award_call_uuid` (String) Matches only what the caller sees as its provider.
 - `backend_id` (String) Backend ID
 - `category_uuid` (String) Category UUID
 - `component_count` (Number) Filter by exact number of components
@@ -32,7 +33,9 @@ Optional:
 - `customer` (String) Customer URL
 - `customer_uuid` (String) Customer UUID
 - `downscaled` (Boolean) Downscaled
+- `effective_end_date_before` (String) Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
 - `flavor_name` (String) Flavor name
+- `from_award` (Boolean) Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
 - `has_terminate_date` (Boolean) Has termination date
 - `image_name` (String) Image name
 - `is_attached` (Boolean) Filter by attached state

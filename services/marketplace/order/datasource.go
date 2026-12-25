@@ -81,7 +81,9 @@ func (d *MarketplaceOrderDataSource) Schema(ctx context.Context, req datasource.
 						Computed: true, MarkdownDescription: "Proposal Uuid"},
 					"requested_limits": schema.MapAttribute{
 						ElementType: types.StringType,
-						Computed:    true, MarkdownDescription: "What the applicant asked for; null for an item the call manager added."},
+						Computed:    true, MarkdownDescription: "What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering."},
+					"requested_offering_uuid": schema.StringAttribute{
+						Computed: true, MarkdownDescription: "The call's offering the resource is awarded on."},
 					"round_name": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Round Name"},
 				},

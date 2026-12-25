@@ -24,6 +24,7 @@ Marketplace Resource data source - lookup by name or UUID
 
 - `api_key_counts` (Map of Number) How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.
 - `attributes` (Map of String) Attributes
+- `award` (Attributes) Award (see [below for nested schema](#nestedatt--award))
 - `backend_id` (String) Backend Id
 - `can_terminate` (Boolean) Can Terminate
 - `category_icon` (String) Category Icon
@@ -111,6 +112,7 @@ Marketplace Resource data source - lookup by name or UUID
 
 Optional:
 
+- `award_call_uuid` (String) Matches only what the caller sees as its provider.
 - `backend_id` (String) Backend ID
 - `category_uuid` (String) Category UUID
 - `component_count` (Number) Filter by exact number of components
@@ -119,7 +121,9 @@ Optional:
 - `customer` (String) Customer URL
 - `customer_uuid` (String) Customer UUID
 - `downscaled` (Boolean) Downscaled
+- `effective_end_date_before` (String) Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.
 - `flavor_name` (String) Flavor name
+- `from_award` (Boolean) Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.
 - `has_terminate_date` (Boolean) Has termination date
 - `image_name` (String) Image name
 - `is_attached` (Boolean) Filter by attached state
@@ -157,6 +161,23 @@ Optional:
 - `usage_based` (Boolean) Filter by usage-based offerings
 - `visible_to_providers` (Boolean) Include only resources visible to service providers
 - `visible_to_username` (String) Visible to username
+
+
+<a id="nestedatt--award"></a>
+### Nested Schema for `award`
+
+Read-Only:
+
+- `awarded_limits` (Map of String) What the award grants on the order's offering.
+- `call_name` (String) Call Name
+- `call_uuid` (String) Call Uuid
+- `can_read` (Boolean) Whether the viewer may open the proposal.
+- `open_run_phase` (String) The phase of the proposal's open run, as on the proposal: an extension that was asked for, or the closing with its final report. Null when none is open.
+- `proposal_name` (String) Proposal Name
+- `proposal_uuid` (String) Proposal Uuid
+- `requested_limits` (Map of String) What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
+- `requested_offering_uuid` (String) The call's offering the resource is awarded on.
+- `round_name` (String) Round Name
 
 
 <a id="nestedatt--delivery_problems"></a>
@@ -439,7 +460,8 @@ Read-Only:
 - `can_read` (Boolean) Whether the viewer may open the proposal.
 - `proposal_name` (String) Proposal Name
 - `proposal_uuid` (String) Proposal Uuid
-- `requested_limits` (Map of String) What the applicant asked for; null for an item the call manager added.
+- `requested_limits` (Map of String) What the applicant asked for on the awarded offering; null for an item the call manager added or moved from another offering.
+- `requested_offering_uuid` (String) The call's offering the resource is awarded on.
 - `round_name` (String) Round Name
 
 

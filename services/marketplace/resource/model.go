@@ -21,6 +21,20 @@ func AccountSettingType() types.ObjectType {
 		"value":     types.StringType,
 	}}
 }
+func AwardType() types.ObjectType {
+	return types.ObjectType{AttrTypes: map[string]attr.Type{
+		"awarded_limits":          types.MapType{ElemType: types.StringType},
+		"call_name":               types.StringType,
+		"call_uuid":               types.StringType,
+		"can_read":                types.BoolType,
+		"open_run_phase":          types.StringType,
+		"proposal_name":           types.StringType,
+		"proposal_uuid":           types.StringType,
+		"requested_limits":        types.MapType{ElemType: types.StringType},
+		"requested_offering_uuid": types.StringType,
+		"round_name":              types.StringType,
+	}}
+}
 func DeliveryProblemType() types.ObjectType {
 	return types.ObjectType{AttrTypes: map[string]attr.Type{
 		"problem": types.StringType,
@@ -186,14 +200,15 @@ func OrderInProgressType() types.ObjectType {
 }
 func OrderInProgressAwardType() types.ObjectType {
 	return types.ObjectType{AttrTypes: map[string]attr.Type{
-		"awarded_limits":   types.MapType{ElemType: types.StringType},
-		"call_name":        types.StringType,
-		"call_uuid":        types.StringType,
-		"can_read":         types.BoolType,
-		"proposal_name":    types.StringType,
-		"proposal_uuid":    types.StringType,
-		"requested_limits": types.MapType{ElemType: types.StringType},
-		"round_name":       types.StringType,
+		"awarded_limits":          types.MapType{ElemType: types.StringType},
+		"call_name":               types.StringType,
+		"call_uuid":               types.StringType,
+		"can_read":                types.BoolType,
+		"proposal_name":           types.StringType,
+		"proposal_uuid":           types.StringType,
+		"requested_limits":        types.MapType{ElemType: types.StringType},
+		"requested_offering_uuid": types.StringType,
+		"round_name":              types.StringType,
 	}}
 }
 func OrderInProgressIssueType() types.ObjectType {
@@ -221,52 +236,55 @@ func SpendingLimitStatusType() types.ObjectType {
 }
 
 type MarketplaceResourceFiltersModel struct {
-	BackendId            types.String  `tfsdk:"backend_id"`
-	CategoryUuid         types.String  `tfsdk:"category_uuid"`
-	ComponentCount       types.Float64 `tfsdk:"component_count"`
-	Created              types.String  `tfsdk:"created"`
-	CreatedBefore        types.String  `tfsdk:"created_before"`
-	Customer             types.String  `tfsdk:"customer"`
-	CustomerUuid         types.String  `tfsdk:"customer_uuid"`
-	Downscaled           types.Bool    `tfsdk:"downscaled"`
-	FlavorName           types.String  `tfsdk:"flavor_name"`
-	HasTerminateDate     types.Bool    `tfsdk:"has_terminate_date"`
-	ImageName            types.String  `tfsdk:"image_name"`
-	IsAttached           types.Bool    `tfsdk:"is_attached"`
-	IsInGracePeriod      types.Bool    `tfsdk:"is_in_grace_period"`
-	LexisLinksSupported  types.Bool    `tfsdk:"lexis_links_supported"`
-	LimitBased           types.Bool    `tfsdk:"limit_based"`
-	LimitComponentCount  types.Float64 `tfsdk:"limit_component_count"`
-	Modified             types.String  `tfsdk:"modified"`
-	ModifiedBefore       types.String  `tfsdk:"modified_before"`
-	Name                 types.String  `tfsdk:"name"`
-	NameExact            types.String  `tfsdk:"name_exact"`
-	Offering             types.String  `tfsdk:"offering"`
-	OfferingBillable     types.Bool    `tfsdk:"offering_billable"`
-	OfferingShared       types.Bool    `tfsdk:"offering_shared"`
-	OfferingSlug         types.String  `tfsdk:"offering_slug"`
-	OfferingType         types.String  `tfsdk:"offering_type"`
-	OfferingUuid         types.String  `tfsdk:"offering_uuid"`
-	OnlyLimitBased       types.Bool    `tfsdk:"only_limit_based"`
-	OnlyUsageBased       types.Bool    `tfsdk:"only_usage_based"`
-	OrderState           types.String  `tfsdk:"order_state"`
-	ParentOfferingUuid   types.String  `tfsdk:"parent_offering_uuid"`
-	Paused               types.Bool    `tfsdk:"paused"`
-	PlanUuid             types.String  `tfsdk:"plan_uuid"`
-	ProjectName          types.String  `tfsdk:"project_name"`
-	ProjectUuid          types.String  `tfsdk:"project_uuid"`
-	ProviderUuid         types.String  `tfsdk:"provider_uuid"`
-	Query                types.String  `tfsdk:"query"`
-	ResourceAttributes   types.String  `tfsdk:"resource_attributes"`
-	RestrictMemberAccess types.Bool    `tfsdk:"restrict_member_access"`
-	RuntimeState         types.String  `tfsdk:"runtime_state"`
-	Scope                types.String  `tfsdk:"scope"`
-	ServiceManagerUuid   types.String  `tfsdk:"service_manager_uuid"`
-	Slug                 types.String  `tfsdk:"slug"`
-	State                types.String  `tfsdk:"state"`
-	UsageBased           types.Bool    `tfsdk:"usage_based"`
-	VisibleToProviders   types.Bool    `tfsdk:"visible_to_providers"`
-	VisibleToUsername    types.String  `tfsdk:"visible_to_username"`
+	AwardCallUuid          types.String  `tfsdk:"award_call_uuid"`
+	BackendId              types.String  `tfsdk:"backend_id"`
+	CategoryUuid           types.String  `tfsdk:"category_uuid"`
+	ComponentCount         types.Float64 `tfsdk:"component_count"`
+	Created                types.String  `tfsdk:"created"`
+	CreatedBefore          types.String  `tfsdk:"created_before"`
+	Customer               types.String  `tfsdk:"customer"`
+	CustomerUuid           types.String  `tfsdk:"customer_uuid"`
+	Downscaled             types.Bool    `tfsdk:"downscaled"`
+	EffectiveEndDateBefore types.String  `tfsdk:"effective_end_date_before"`
+	FlavorName             types.String  `tfsdk:"flavor_name"`
+	FromAward              types.Bool    `tfsdk:"from_award"`
+	HasTerminateDate       types.Bool    `tfsdk:"has_terminate_date"`
+	ImageName              types.String  `tfsdk:"image_name"`
+	IsAttached             types.Bool    `tfsdk:"is_attached"`
+	IsInGracePeriod        types.Bool    `tfsdk:"is_in_grace_period"`
+	LexisLinksSupported    types.Bool    `tfsdk:"lexis_links_supported"`
+	LimitBased             types.Bool    `tfsdk:"limit_based"`
+	LimitComponentCount    types.Float64 `tfsdk:"limit_component_count"`
+	Modified               types.String  `tfsdk:"modified"`
+	ModifiedBefore         types.String  `tfsdk:"modified_before"`
+	Name                   types.String  `tfsdk:"name"`
+	NameExact              types.String  `tfsdk:"name_exact"`
+	Offering               types.String  `tfsdk:"offering"`
+	OfferingBillable       types.Bool    `tfsdk:"offering_billable"`
+	OfferingShared         types.Bool    `tfsdk:"offering_shared"`
+	OfferingSlug           types.String  `tfsdk:"offering_slug"`
+	OfferingType           types.String  `tfsdk:"offering_type"`
+	OfferingUuid           types.String  `tfsdk:"offering_uuid"`
+	OnlyLimitBased         types.Bool    `tfsdk:"only_limit_based"`
+	OnlyUsageBased         types.Bool    `tfsdk:"only_usage_based"`
+	OrderState             types.String  `tfsdk:"order_state"`
+	ParentOfferingUuid     types.String  `tfsdk:"parent_offering_uuid"`
+	Paused                 types.Bool    `tfsdk:"paused"`
+	PlanUuid               types.String  `tfsdk:"plan_uuid"`
+	ProjectName            types.String  `tfsdk:"project_name"`
+	ProjectUuid            types.String  `tfsdk:"project_uuid"`
+	ProviderUuid           types.String  `tfsdk:"provider_uuid"`
+	Query                  types.String  `tfsdk:"query"`
+	ResourceAttributes     types.String  `tfsdk:"resource_attributes"`
+	RestrictMemberAccess   types.Bool    `tfsdk:"restrict_member_access"`
+	RuntimeState           types.String  `tfsdk:"runtime_state"`
+	Scope                  types.String  `tfsdk:"scope"`
+	ServiceManagerUuid     types.String  `tfsdk:"service_manager_uuid"`
+	Slug                   types.String  `tfsdk:"slug"`
+	State                  types.String  `tfsdk:"state"`
+	UsageBased             types.Bool    `tfsdk:"usage_based"`
+	VisibleToProviders     types.Bool    `tfsdk:"visible_to_providers"`
+	VisibleToUsername      types.String  `tfsdk:"visible_to_username"`
 }
 
 func (m *MarketplaceResourceFiltersModel) GetSchema() schema.SingleNestedAttribute {
@@ -274,6 +292,10 @@ func (m *MarketplaceResourceFiltersModel) GetSchema() schema.SingleNestedAttribu
 		Optional:            true,
 		MarkdownDescription: "Filter parameters for querying Marketplace Resource",
 		Attributes: map[string]schema.Attribute{
+			"award_call_uuid": schema.StringAttribute{
+				Optional:            true,
+				MarkdownDescription: "Matches only what the caller sees as its provider.",
+			},
 			"backend_id": schema.StringAttribute{
 				Optional:            true,
 				MarkdownDescription: "Backend ID",
@@ -306,9 +328,17 @@ func (m *MarketplaceResourceFiltersModel) GetSchema() schema.SingleNestedAttribu
 				Optional:            true,
 				MarkdownDescription: "Downscaled",
 			},
+			"effective_end_date_before": schema.StringAttribute{
+				Optional:            true,
+				MarkdownDescription: "Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.",
+			},
 			"flavor_name": schema.StringAttribute{
 				Optional:            true,
 				MarkdownDescription: "Flavor name",
+			},
+			"from_award": schema.BoolAttribute{
+				Optional:            true,
+				MarkdownDescription: "Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.",
 			},
 			"has_terminate_date": schema.BoolAttribute{
 				Optional:            true,
@@ -474,6 +504,7 @@ type MarketplaceResourceModel struct {
 	UUID                       types.String      `tfsdk:"id"`
 	ApiKeyCounts               types.Map         `tfsdk:"api_key_counts"`
 	Attributes                 types.Map         `tfsdk:"attributes"`
+	Award                      types.Object      `tfsdk:"award"`
 	BackendId                  types.String      `tfsdk:"backend_id"`
 	CanTerminate               types.Bool        `tfsdk:"can_terminate"`
 	CategoryIcon               types.String      `tfsdk:"category_icon"`
@@ -577,6 +608,14 @@ func (model *MarketplaceResourceModel) CopyFrom(ctx context.Context, apiResp Mar
 		model.Attributes = valAttributes
 	} else {
 		model.Attributes = types.MapNull(types.StringType)
+	}
+
+	if apiResp.Award != nil {
+		valAward, diagsAward := types.ObjectValueFrom(ctx, AwardType().AttrTypes, *apiResp.Award)
+		diags.Append(diagsAward...)
+		model.Award = valAward
+	} else {
+		model.Award = types.ObjectNull(AwardType().AttrTypes)
 	}
 
 	model.BackendId = common.StringPointerValue(apiResp.BackendId)
