@@ -84,6 +84,7 @@ resource "waldur_structure_project" "example" {
 - `science_domain_uuid` (String) Science Domain Uuid
 - `science_sub_domain_code` (String) Sub-domain code (e.g. '1.1'). Auto-derived from domain code if left blank.
 - `science_sub_domain_name` (String) Science Sub Domain Name
+- `team` (Attributes List) Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team. (see [below for nested schema](#nestedatt--team))
 - `termination_metadata` (Map of String) Metadata about project termination (read-only)
 - `type_name` (String) Type Name
 - `type_uuid` (String) Type Uuid
@@ -158,3 +159,16 @@ Optional:
 - `question` (String) Question description.
 - `question_type` (String) Question Type
 - `question_uuid` (String) Question Uuid
+
+
+<a id="nestedatt--team"></a>
+### Nested Schema for `team`
+
+Optional:
+
+- `role_name` (String) Role Name
+- `role_uuid` (String) Role Uuid
+- `user_email` (String) User Email
+- `user_full_name` (String) User Full Name
+- `user_username` (String) User Username
+- `user_uuid` (String) User Uuid

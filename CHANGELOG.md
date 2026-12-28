@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28
+
+### Added
+
+- `structure_project`: new attribute `team`
+
 ## 2026-12-25
 
 ### Added

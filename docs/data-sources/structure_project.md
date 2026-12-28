@@ -63,6 +63,7 @@ Structure Project data source - lookup by name or UUID
 - `slug` (String) URL-friendly identifier. Editable by staff; on create also by holders of PROJECT.SET_SLUG on the organization, otherwise ignored.
 - `staff_notes` (String) Internal notes visible only to staff and support users (HTML content will be sanitized)
 - `start_date` (String) Project start date. Cannot be edited after the start date has arrived.
+- `team` (Attributes List) Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team. (see [below for nested schema](#nestedatt--team))
 - `termination_metadata` (Map of String) Metadata about project termination (read-only)
 - `type` (String) Type
 - `type_name` (String) Type Name
@@ -111,10 +112,11 @@ Optional:
 - `science_domain_uuid` (String) Science domain UUID
 - `science_sub_domain_uuid` (String) Science sub-domain UUID
 - `slug` (String) Slug
+- `staff_notes` (String) Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.
 - `start_date_after` (String) Return projects whose start date is on or after the given date.
 - `start_date_before` (String) Return projects whose start date is on or before the given date.
 - `started` (Boolean) true: projects with no start date or one not after today. false: projects whose start date is after today.
-- `user_role` (String) Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.
+- `user_role` (String) Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.
 - `user_uuid` (String) Filter by user UUID.
 - `user_uuid_with_active_role` (String) Filter projects where the given user has a role.
 
@@ -175,3 +177,16 @@ Read-Only:
 - `question` (String) Question description.
 - `question_type` (String) Question Type
 - `question_uuid` (String) Question Uuid
+
+
+<a id="nestedatt--team"></a>
+### Nested Schema for `team`
+
+Read-Only:
+
+- `role_name` (String) Role Name
+- `role_uuid` (String) Role Uuid
+- `user_email` (String) User Email
+- `user_full_name` (String) User Full Name
+- `user_username` (String) User Username
+- `user_uuid` (String) User Uuid

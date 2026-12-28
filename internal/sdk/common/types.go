@@ -1012,6 +1012,20 @@ type ProjectMetadataAnswer struct {
 	QuestionUuid *string `json:"question_uuid,omitempty" tfsdk:"question_uuid"`
 }
 
+type ProjectTeamMember struct {
+	RoleName *string `json:"role_name,omitempty" tfsdk:"role_name"`
+
+	RoleUuid *string `json:"role_uuid,omitempty" tfsdk:"role_uuid"`
+
+	UserEmail *string `json:"user_email,omitempty" tfsdk:"user_email"`
+
+	UserFullName *string `json:"user_full_name,omitempty" tfsdk:"user_full_name"`
+
+	UserUsername *string `json:"user_username,omitempty" tfsdk:"user_username"`
+
+	UserUuid *string `json:"user_uuid,omitempty" tfsdk:"user_uuid"`
+}
+
 type Quota struct {
 	Limit *int64 `json:"limit,omitempty" tfsdk:"limit"`
 

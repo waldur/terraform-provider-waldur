@@ -222,6 +222,25 @@ func (d *StructureProjectDataSource) Schema(ctx context.Context, req datasource.
 				Computed: true, MarkdownDescription: "Internal notes visible only to staff and support users (HTML content will be sanitized)"},
 			"start_date": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Project start date. Cannot be edited after the start date has arrived."},
+			"team": schema.ListNestedAttribute{
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"role_name": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "Role Name"},
+						"role_uuid": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "Role Uuid"},
+						"user_email": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "User Email"},
+						"user_full_name": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "User Full Name"},
+						"user_username": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "User Username"},
+						"user_uuid": schema.StringAttribute{
+							Computed: true, MarkdownDescription: "User Uuid"},
+					},
+				},
+				Computed: true, MarkdownDescription: "Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.",
+			},
 			"termination_metadata": schema.MapAttribute{
 				ElementType: types.StringType,
 				Computed:    true, MarkdownDescription: "Metadata about project termination (read-only)"},

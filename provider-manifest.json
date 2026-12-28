@@ -11583,6 +11583,57 @@
           "computed": true
         },
         {
+          "name": "team",
+          "type": "types.List\u003cobject\u003e",
+          "required": false,
+          "optional": false,
+          "computed": true,
+          "attributes": [
+            {
+              "name": "role_name",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            },
+            {
+              "name": "role_uuid",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            },
+            {
+              "name": "user_email",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            },
+            {
+              "name": "user_full_name",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            },
+            {
+              "name": "user_username",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            },
+            {
+              "name": "user_uuid",
+              "type": "types.String",
+              "required": false,
+              "optional": true,
+              "computed": true
+            }
+          ]
+        },
+        {
           "name": "termination_metadata",
           "type": "types.Map",
           "required": false,

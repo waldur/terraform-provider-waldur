@@ -58,6 +58,16 @@ func ProjectMetadataAnswerType() types.ObjectType {
 		"question_uuid":       types.StringType,
 	}}
 }
+func ProjectTeamMemberType() types.ObjectType {
+	return types.ObjectType{AttrTypes: map[string]attr.Type{
+		"role_name":      types.StringType,
+		"role_uuid":      types.StringType,
+		"user_email":     types.StringType,
+		"user_full_name": types.StringType,
+		"user_username":  types.StringType,
+		"user_uuid":      types.StringType,
+	}}
+}
 
 type StructureProjectFiltersModel struct {
 	AccountingIsRunning     types.Bool   `tfsdk:"accounting_is_running"`
@@ -91,6 +101,7 @@ type StructureProjectFiltersModel struct {
 	ScienceDomainUuid       types.String `tfsdk:"science_domain_uuid"`
 	ScienceSubDomainUuid    types.String `tfsdk:"science_sub_domain_uuid"`
 	Slug                    types.String `tfsdk:"slug"`
+	StaffNotes              types.String `tfsdk:"staff_notes"`
 	StartDateAfter          types.String `tfsdk:"start_date_after"`
 	StartDateBefore         types.String `tfsdk:"start_date_before"`
 	Started                 types.Bool   `tfsdk:"started"`
@@ -228,6 +239,10 @@ func (m *StructureProjectFiltersModel) GetSchema() schema.SingleNestedAttribute 
 				Optional:            true,
 				MarkdownDescription: "Slug",
 			},
+			"staff_notes": schema.StringAttribute{
+				Optional:            true,
+				MarkdownDescription: "Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.",
+			},
 			"start_date_after": schema.StringAttribute{
 				Optional:            true,
 				MarkdownDescription: "Return projects whose start date is on or after the given date.",
@@ -242,7 +257,7 @@ func (m *StructureProjectFiltersModel) GetSchema() schema.SingleNestedAttribute 
 			},
 			"user_role": schema.StringAttribute{
 				Optional:            true,
-				MarkdownDescription: "Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.",
+				MarkdownDescription: "Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.",
 			},
 			"user_uuid": schema.StringAttribute{
 				Optional:            true,
@@ -299,6 +314,7 @@ type StructureProjectModel struct {
 	Slug                                 types.String      `tfsdk:"slug"`
 	StaffNotes                           types.String      `tfsdk:"staff_notes"`
 	StartDate                            types.String      `tfsdk:"start_date"`
+	Team                                 types.List        `tfsdk:"team"`
 	TerminationMetadata                  types.Map         `tfsdk:"termination_metadata"`
 	Type                                 types.String      `tfsdk:"type"`
 	TypeName                             types.String      `tfsdk:"type_name"`
@@ -431,6 +447,14 @@ func (model *StructureProjectModel) CopyFrom(ctx context.Context, apiResp Struct
 	model.StaffNotes = common.StringPointerValue(apiResp.StaffNotes)
 
 	model.StartDate = common.StringPointerValue(apiResp.StartDate)
+
+	if apiResp.Team != nil {
+		valTeam, diagsTeam := types.ListValueFrom(ctx, ProjectTeamMemberType(), apiResp.Team)
+		diags.Append(diagsTeam...)
+		model.Team = valTeam
+	} else {
+		model.Team = types.ListNull(ProjectTeamMemberType())
+	}
 
 	if apiResp.TerminationMetadata != nil {
 		valTerminationMetadata, diagsTerminationMetadata := types.MapValueFrom(ctx, types.StringType, apiResp.TerminationMetadata)
