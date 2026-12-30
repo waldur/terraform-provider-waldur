@@ -2006,6 +2006,13 @@
               "computed": true
             },
             {
+              "name": "bill_flavor_gpus",
+              "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
               "name": "bill_inactive_instances",
               "type": "types.Bool",
               "required": false,
@@ -6741,6 +6748,13 @@
         {
           "name": "name",
           "type": "types.String",
+          "required": false,
+          "optional": false,
+          "computed": true
+        },
+        {
+          "name": "pci_aliases",
+          "type": "types.Map",
           "required": false,
           "optional": false,
           "computed": true

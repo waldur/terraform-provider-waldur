@@ -478,6 +478,7 @@ Read-Only:
 - `auto_approve_remote_orders` (Boolean) If set to True, an order can be processed without approval
 - `auto_ok_resource_projects` (Boolean) If set to True, newly-created resource projects are immediately transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for offerings that have no external backend to reconcile against.
 - `backend_id_display_label` (String) Label used by UI for showing value of the backend_id
+- `bill_flavor_gpus` (Boolean) Bill GPUs by usage. The GPU model and count are read from pci_passthrough:alias in the server's flavor, for example B200_180G:1. Each model needs a usage component whose type is that name (B200_180G). Stopped servers keep their GPUs and stay billed for them, whatever bill_inactive_instances says; offloaded servers do not.
 - `bill_inactive_instances` (Boolean) Bill the cores, RAM and other compute of instances that are not running (SHUTOFF, SUSPENDED, SHELVED, SHELVED_OFFLOADED) under usage-based billing (default: true). Storage is billed either way.
 - `billing_source` (String) Source for OpenStack instance compute ComponentUsage: 'quota' (flavor-derived Nova quota, default) or 'placement' (Placement allocations; also bills VGPU/PCI/custom resource classes).
 - `can_restore_resource` (Boolean) If set to True, resource can be restored.

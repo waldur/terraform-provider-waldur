@@ -696,6 +696,8 @@ func (d *MarketplaceOfferingDataSource) Schema(ctx context.Context, req datasour
 						Computed: true, MarkdownDescription: "If set to True, newly-created resource projects are immediately transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for offerings that have no external backend to reconcile against."},
 					"backend_id_display_label": schema.StringAttribute{
 						Computed: true, MarkdownDescription: "Label used by UI for showing value of the backend_id"},
+					"bill_flavor_gpus": schema.BoolAttribute{
+						Computed: true, MarkdownDescription: "Bill GPUs by usage. The GPU model and count are read from pci_passthrough:alias in the server's flavor, for example B200_180G:1. Each model needs a usage component whose type is that name (B200_180G). Stopped servers keep their GPUs and stay billed for them, whatever bill_inactive_instances says; offloaded servers do not."},
 					"bill_inactive_instances": schema.BoolAttribute{
 						Computed: true, MarkdownDescription: "Bill the cores, RAM and other compute of instances that are not running (SHUTOFF, SUSPENDED, SHELVED, SHELVED_OFFLOADED) under usage-based billing (default: true). Storage is billed either way."},
 					"billing_source": schema.StringAttribute{

@@ -114,6 +114,7 @@ type OpenstackFlavorModel struct {
 	Disk        types.Int64  `tfsdk:"disk"`
 	DisplayName types.String `tfsdk:"display_name"`
 	Name        types.String `tfsdk:"name"`
+	PciAliases  types.Map    `tfsdk:"pci_aliases"`
 	Ram         types.Int64  `tfsdk:"ram"`
 	Settings    types.String `tfsdk:"settings"`
 	Url         types.String `tfsdk:"url"`
@@ -134,6 +135,14 @@ func (model *OpenstackFlavorModel) CopyFrom(ctx context.Context, apiResp Opensta
 	model.DisplayName = common.StringPointerValue(apiResp.DisplayName)
 
 	model.Name = common.StringPointerValue(apiResp.Name)
+
+	if apiResp.PciAliases != nil {
+		valPciAliases, diagsPciAliases := types.MapValueFrom(ctx, types.Int64Type, apiResp.PciAliases)
+		diags.Append(diagsPciAliases...)
+		model.PciAliases = valPciAliases
+	} else {
+		model.PciAliases = types.MapNull(types.Int64Type)
+	}
 
 	model.Ram = types.Int64PointerValue(apiResp.Ram)
 

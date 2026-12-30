@@ -8,6 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/waldur/terraform-provider-waldur/internal/sdk/common"
 )
@@ -61,6 +62,9 @@ func (d *OpenstackFlavorDataSource) Schema(ctx context.Context, req datasource.S
 				Computed: true, MarkdownDescription: "Display Name"},
 			"name": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Name"},
+			"pci_aliases": schema.MapAttribute{
+				ElementType: types.Int64Type,
+				Computed:    true, MarkdownDescription: "Number of PCI devices, such as GPUs, by alias."},
 			"ram": schema.Int64Attribute{
 				Computed: true, MarkdownDescription: "Memory size in MiB",
 				Validators: []validator.Int64{

@@ -558,6 +558,8 @@ type MarketplaceOfferingPluginOptionsResponse struct {
 
 	BackendIdDisplayLabel *string `json:"backend_id_display_label,omitempty" tfsdk:"backend_id_display_label"`
 
+	BillFlavorGpus *bool `json:"bill_flavor_gpus,omitempty" tfsdk:"bill_flavor_gpus"`
+
 	BillInactiveInstances *bool `json:"bill_inactive_instances,omitempty" tfsdk:"bill_inactive_instances"`
 
 	BillingSource *string `json:"billing_source,omitempty" tfsdk:"billing_source"`

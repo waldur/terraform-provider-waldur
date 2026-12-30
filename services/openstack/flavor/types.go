@@ -16,11 +16,16 @@ type OpenstackFlavorResponse struct {
 
 	Name *string `json:"name,omitempty" tfsdk:"name"`
 
+	PciAliases map[string]int64 `json:"pci_aliases,omitempty" tfsdk:"pci_aliases"`
+
 	Ram *int64 `json:"ram,omitempty" tfsdk:"ram"`
 
 	Settings *string `json:"settings,omitempty" tfsdk:"settings"`
 
 	Url *string `json:"url,omitempty" tfsdk:"url"`
+}
+
+type OpenstackFlavorPciAliasesResponse struct {
 }
 
 func (r *OpenstackFlavorResponse) GetState() string {

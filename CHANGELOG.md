@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30
+
+### Added
+
+- `marketplace_offering`: new attribute `plugin_options.bill_flavor_gpus`
+- `openstack_flavor`: new attribute `pci_aliases`
+
 ## 2026-12-28
 
 ### Added

@@ -27,6 +27,7 @@ Openstack Flavor data source - lookup by name or UUID
 - `disk` (Number) Root disk size in MiB
 - `display_name` (String) Display Name
 - `name` (String) Name
+- `pci_aliases` (Map of Number) Number of PCI devices, such as GPUs, by alias.
 - `ram` (Number) Memory size in MiB
 - `settings` (String) Settings
 - `url` (String) Url
