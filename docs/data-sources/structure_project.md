@@ -32,6 +32,7 @@ Structure Project data source - lookup by name or UUID
 - `customer` (String) Customer
 - `customer_display_billing_info_in_projects` (Boolean) Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.
 - `customer_grace_period_days` (Number) Grace period days set at the customer (organization) level. Used as default when project-level is not set.
+- `customer_membership_review_enabled` (Boolean) The organization's setting, followed while the project's own is empty.
 - `customer_project_billing_visibility` (String) Who among a project's own users sees its costs and credit. Organization roles are not affected.
 - `customer_slug` (String) Customer Slug
 - `description` (String) Project description (HTML content will be sanitized)
@@ -48,6 +49,7 @@ Structure Project data source - lookup by name or UUID
 - `kind` (String) Kind
 - `marketplace_resource_count` (Map of Number) Marketplace Resource Count
 - `max_service_accounts` (Number) Maximum number of service accounts allowed
+- `membership_review_enabled` (Boolean) Review project members every quarter. Empty follows the organization.
 - `name` (String) Name
 - `oecd_fos_2007_code` (String) Oecd Fos 2007 Code
 - `oecd_fos_2007_label` (String) Human-readable label for the OECD FOS 2007 classification code

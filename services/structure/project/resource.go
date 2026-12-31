@@ -280,6 +280,12 @@ func (r *StructureProjectResource) Schema(ctx context.Context, req resource.Sche
 
 					int64planmodifier.UseStateForUnknown(),
 				}, MarkdownDescription: "Grace period days set at the customer (organization) level. Used as default when project-level is not set."},
+			"customer_membership_review_enabled": schema.BoolAttribute{
+				Computed: true,
+				PlanModifiers: []planmodifier.Bool{
+
+					boolplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "The organization's setting, followed while the project's own is empty."},
 			"customer_project_billing_visibility": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
@@ -392,6 +398,13 @@ func (r *StructureProjectResource) Schema(ctx context.Context, req resource.Sche
 					int64validator.AtLeast(0),
 					int64validator.AtMost(32767),
 				}},
+			"membership_review_enabled": schema.BoolAttribute{
+				Optional: true,
+				Computed: true,
+				PlanModifiers: []planmodifier.Bool{
+
+					boolplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Review project members every quarter. Empty follows the organization."},
 			"name": schema.StringAttribute{
 				Required: true, MarkdownDescription: "Name"},
 			"oecd_fos_2007_code": schema.StringAttribute{
@@ -757,6 +770,10 @@ func (r *StructureProjectResource) Create(ctx context.Context, req resource.Crea
 
 		requestBody.Kind = data.Kind.ValueStringPointer()
 	}
+	if !data.MembershipReviewEnabled.IsNull() && !data.MembershipReviewEnabled.IsUnknown() {
+
+		requestBody.MembershipReviewEnabled = data.MembershipReviewEnabled.ValueBoolPointer()
+	}
 
 	requestBody.Name = data.Name.ValueStringPointer()
 	if !data.OecdFos2007Code.IsNull() && !data.OecdFos2007Code.IsUnknown() {
@@ -888,6 +905,11 @@ func (r *StructureProjectResource) Update(ctx context.Context, req resource.Upda
 		anyChanges = true
 
 		requestBody.Kind = data.Kind.ValueStringPointer()
+	}
+	if !data.MembershipReviewEnabled.IsNull() && !data.MembershipReviewEnabled.IsUnknown() && !data.MembershipReviewEnabled.Equal(state.MembershipReviewEnabled) {
+		anyChanges = true
+
+		requestBody.MembershipReviewEnabled = data.MembershipReviewEnabled.ValueBoolPointer()
 	}
 	if !data.Name.IsNull() && !data.Name.IsUnknown() && !data.Name.Equal(state.Name) {
 		anyChanges = true

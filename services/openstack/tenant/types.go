@@ -53,8 +53,6 @@ type OpenstackTenantUpdateRequest struct {
 
 	Name *string `json:"name,omitempty" tfsdk:"name"`
 
-	SecurityGroups *[]common.OpenStackTenantSecurityGroupRequest `json:"security_groups,omitempty" tfsdk:"security_groups"`
-
 	SkipCreationOfDefaultRouter *bool `json:"skip_creation_of_default_router,omitempty" tfsdk:"skip_creation_of_default_router"`
 
 	SkipCreationOfDefaultSubnet *bool `json:"skip_creation_of_default_subnet,omitempty" tfsdk:"skip_creation_of_default_subnet"`

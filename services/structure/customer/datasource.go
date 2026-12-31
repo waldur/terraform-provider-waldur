@@ -179,6 +179,12 @@ func (d *StructureCustomerDataSource) Schema(ctx context.Context, req datasource
 					int64validator.AtLeast(0),
 					int64validator.AtMost(32767),
 				}},
+			"membership_review_emails": schema.BoolAttribute{
+				Computed: true, MarkdownDescription: "Email reviewers when a membership review is due and when it is overdue."},
+			"membership_review_enabled": schema.BoolAttribute{
+				Computed: true, MarkdownDescription: "Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins."},
+			"membership_review_popup": schema.BoolAttribute{
+				Computed: true, MarkdownDescription: "Show a due membership review as a pop-up when a reviewer opens the project, once per session."},
 			"name": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Name"},
 			"native_name": schema.StringAttribute{

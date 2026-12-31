@@ -41,6 +41,7 @@ resource "waldur_structure_project" "example" {
 - `image` (String) Image
 - `is_industry` (Boolean) Is Industry
 - `kind` (String) Kind
+- `membership_review_enabled` (Boolean) Review project members every quarter. Empty follows the organization.
 - `oecd_fos_2007_code` (String) Oecd Fos 2007 Code
 - `science_sub_domain` (String) Science Sub Domain
 - `slug` (String) URL-friendly identifier. Editable by staff; on create also by holders of PROJECT.SET_SLUG on the organization, otherwise ignored.
@@ -64,6 +65,7 @@ resource "waldur_structure_project" "example" {
 - `billing_price_estimate` (Attributes) Billing Price Estimate (see [below for nested schema](#nestedatt--billing_price_estimate))
 - `customer_display_billing_info_in_projects` (Boolean) Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.
 - `customer_grace_period_days` (Number) Grace period days set at the customer (organization) level. Used as default when project-level is not set.
+- `customer_membership_review_enabled` (Boolean) The organization's setting, followed while the project's own is empty.
 - `customer_project_billing_visibility` (String) Who among a project's own users sees its costs and credit. Organization roles are not affected.
 - `customer_slug` (String) Customer Slug
 - `effective_end_date` (String) Effective end date including grace period. After this date, project resources will be terminated.

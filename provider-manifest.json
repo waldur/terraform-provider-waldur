@@ -10724,6 +10724,27 @@
           "computed": true
         },
         {
+          "name": "membership_review_emails",
+          "type": "types.Bool",
+          "required": false,
+          "optional": true,
+          "computed": true
+        },
+        {
+          "name": "membership_review_enabled",
+          "type": "types.Bool",
+          "required": false,
+          "optional": true,
+          "computed": true
+        },
+        {
+          "name": "membership_review_popup",
+          "type": "types.Bool",
+          "required": false,
+          "optional": true,
+          "computed": true
+        },
+        {
           "name": "name",
           "type": "types.String",
           "required": true,
@@ -11322,6 +11343,13 @@
           "computed": true
         },
         {
+          "name": "customer_membership_review_enabled",
+          "type": "types.Bool",
+          "required": false,
+          "optional": false,
+          "computed": true
+        },
+        {
           "name": "customer_project_billing_visibility",
           "type": "types.String",
           "required": false,
@@ -11431,6 +11459,13 @@
           "type": "types.Int64",
           "required": false,
           "optional": false,
+          "computed": true
+        },
+        {
+          "name": "membership_review_enabled",
+          "type": "types.Bool",
+          "required": false,
+          "optional": true,
           "computed": true
         },
         {

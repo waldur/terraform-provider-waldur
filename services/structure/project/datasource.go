@@ -120,6 +120,8 @@ func (d *StructureProjectDataSource) Schema(ctx context.Context, req datasource.
 				Computed: true, MarkdownDescription: "Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs."},
 			"customer_grace_period_days": schema.Int64Attribute{
 				Computed: true, MarkdownDescription: "Grace period days set at the customer (organization) level. Used as default when project-level is not set."},
+			"customer_membership_review_enabled": schema.BoolAttribute{
+				Computed: true, MarkdownDescription: "The organization's setting, followed while the project's own is empty."},
 			"customer_project_billing_visibility": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Who among a project's own users sees its costs and credit. Organization roles are not affected."},
 			"customer_slug": schema.StringAttribute{
@@ -162,6 +164,8 @@ func (d *StructureProjectDataSource) Schema(ctx context.Context, req datasource.
 					int64validator.AtLeast(0),
 					int64validator.AtMost(32767),
 				}},
+			"membership_review_enabled": schema.BoolAttribute{
+				Computed: true, MarkdownDescription: "Review project members every quarter. Empty follows the organization."},
 			"name": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Name"},
 			"oecd_fos_2007_code": schema.StringAttribute{

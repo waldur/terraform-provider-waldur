@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-31
+
+### Added
+
+- `structure_customer`: new attribute `membership_review_emails`
+- `structure_customer`: new attribute `membership_review_enabled`
+- `structure_customer`: new attribute `membership_review_popup`
+- `structure_project`: new attribute `customer_membership_review_enabled`
+- `structure_project`: new attribute `membership_review_enabled`
+
 ## 2026-12-30
 
 ### Added

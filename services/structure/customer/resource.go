@@ -455,6 +455,27 @@ func (r *StructureCustomerResource) Schema(ctx context.Context, req resource.Sch
 					int64validator.AtLeast(0),
 					int64validator.AtMost(32767),
 				}},
+			"membership_review_emails": schema.BoolAttribute{
+				Optional: true,
+				Computed: true,
+				PlanModifiers: []planmodifier.Bool{
+
+					boolplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Email reviewers when a membership review is due and when it is overdue."},
+			"membership_review_enabled": schema.BoolAttribute{
+				Optional: true,
+				Computed: true,
+				PlanModifiers: []planmodifier.Bool{
+
+					boolplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins."},
+			"membership_review_popup": schema.BoolAttribute{
+				Optional: true,
+				Computed: true,
+				PlanModifiers: []planmodifier.Bool{
+
+					boolplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Show a due membership review as a pop-up when a reviewer opens the project, once per session."},
 			"name": schema.StringAttribute{
 				Required: true, MarkdownDescription: "Name"},
 			"native_name": schema.StringAttribute{
@@ -972,6 +993,18 @@ func (r *StructureCustomerResource) Create(ctx context.Context, req resource.Cre
 
 		requestBody.MaxServiceAccounts = data.MaxServiceAccounts.ValueInt64Pointer()
 	}
+	if !data.MembershipReviewEmails.IsNull() && !data.MembershipReviewEmails.IsUnknown() {
+
+		requestBody.MembershipReviewEmails = data.MembershipReviewEmails.ValueBoolPointer()
+	}
+	if !data.MembershipReviewEnabled.IsNull() && !data.MembershipReviewEnabled.IsUnknown() {
+
+		requestBody.MembershipReviewEnabled = data.MembershipReviewEnabled.ValueBoolPointer()
+	}
+	if !data.MembershipReviewPopup.IsNull() && !data.MembershipReviewPopup.IsUnknown() {
+
+		requestBody.MembershipReviewPopup = data.MembershipReviewPopup.ValueBoolPointer()
+	}
 
 	requestBody.Name = data.Name.ValueStringPointer()
 	if !data.NativeName.IsNull() && !data.NativeName.IsUnknown() {
@@ -1241,6 +1274,21 @@ func (r *StructureCustomerResource) Update(ctx context.Context, req resource.Upd
 		anyChanges = true
 
 		requestBody.MaxServiceAccounts = data.MaxServiceAccounts.ValueInt64Pointer()
+	}
+	if !data.MembershipReviewEmails.IsNull() && !data.MembershipReviewEmails.IsUnknown() && !data.MembershipReviewEmails.Equal(state.MembershipReviewEmails) {
+		anyChanges = true
+
+		requestBody.MembershipReviewEmails = data.MembershipReviewEmails.ValueBoolPointer()
+	}
+	if !data.MembershipReviewEnabled.IsNull() && !data.MembershipReviewEnabled.IsUnknown() && !data.MembershipReviewEnabled.Equal(state.MembershipReviewEnabled) {
+		anyChanges = true
+
+		requestBody.MembershipReviewEnabled = data.MembershipReviewEnabled.ValueBoolPointer()
+	}
+	if !data.MembershipReviewPopup.IsNull() && !data.MembershipReviewPopup.IsUnknown() && !data.MembershipReviewPopup.Equal(state.MembershipReviewPopup) {
+		anyChanges = true
+
+		requestBody.MembershipReviewPopup = data.MembershipReviewPopup.ValueBoolPointer()
 	}
 	if !data.Name.IsNull() && !data.Name.IsUnknown() && !data.Name.Equal(state.Name) {
 		anyChanges = true

@@ -65,6 +65,12 @@ type StructureCustomerCreateRequest struct {
 
 	MaxServiceAccounts *int64 `json:"max_service_accounts,omitempty" tfsdk:"max_service_accounts"`
 
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty" tfsdk:"membership_review_emails"`
+
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty" tfsdk:"membership_review_enabled"`
+
+	MembershipReviewPopup *bool `json:"membership_review_popup,omitempty" tfsdk:"membership_review_popup"`
+
 	Name *string `json:"name" tfsdk:"name"`
 
 	NativeName *string `json:"native_name,omitempty" tfsdk:"native_name"`
@@ -166,6 +172,12 @@ type StructureCustomerUpdateRequest struct {
 	Longitude *float64 `json:"longitude,omitempty" tfsdk:"longitude"`
 
 	MaxServiceAccounts *int64 `json:"max_service_accounts,omitempty" tfsdk:"max_service_accounts"`
+
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty" tfsdk:"membership_review_emails"`
+
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty" tfsdk:"membership_review_enabled"`
+
+	MembershipReviewPopup *bool `json:"membership_review_popup,omitempty" tfsdk:"membership_review_popup"`
 
 	Name *string `json:"name,omitempty" tfsdk:"name"`
 
@@ -292,6 +304,12 @@ type StructureCustomerResponse struct {
 	Longitude common.FlexibleNumber `json:"longitude,omitempty" tfsdk:"longitude"`
 
 	MaxServiceAccounts *int64 `json:"max_service_accounts,omitempty" tfsdk:"max_service_accounts"`
+
+	MembershipReviewEmails *bool `json:"membership_review_emails,omitempty" tfsdk:"membership_review_emails"`
+
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty" tfsdk:"membership_review_enabled"`
+
+	MembershipReviewPopup *bool `json:"membership_review_popup,omitempty" tfsdk:"membership_review_popup"`
 
 	Name *string `json:"name" tfsdk:"name"`
 

@@ -23,6 +23,8 @@ type StructureProjectCreateRequest struct {
 
 	Kind *string `json:"kind,omitempty" tfsdk:"kind"`
 
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty" tfsdk:"membership_review_enabled"`
+
 	Name *string `json:"name" tfsdk:"name"`
 
 	OecdFos2007Code *string `json:"oecd_fos_2007_code,omitempty" tfsdk:"oecd_fos_2007_code"`
@@ -66,6 +68,8 @@ type StructureProjectUpdateRequest struct {
 	IsIndustry *bool `json:"is_industry,omitempty" tfsdk:"is_industry"`
 
 	Kind *string `json:"kind,omitempty" tfsdk:"kind"`
+
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty" tfsdk:"membership_review_enabled"`
 
 	Name *string `json:"name,omitempty" tfsdk:"name"`
 
@@ -117,6 +121,8 @@ type StructureProjectResponse struct {
 
 	CustomerGracePeriodDays *int64 `json:"customer_grace_period_days,omitempty" tfsdk:"customer_grace_period_days"`
 
+	CustomerMembershipReviewEnabled *bool `json:"customer_membership_review_enabled,omitempty" tfsdk:"customer_membership_review_enabled"`
+
 	CustomerProjectBillingVisibility *string `json:"customer_project_billing_visibility,omitempty" tfsdk:"customer_project_billing_visibility"`
 
 	CustomerSlug *string `json:"customer_slug,omitempty" tfsdk:"customer_slug"`
@@ -148,6 +154,8 @@ type StructureProjectResponse struct {
 	MarketplaceResourceCount map[string]int64 `json:"marketplace_resource_count,omitempty" tfsdk:"marketplace_resource_count"`
 
 	MaxServiceAccounts *int64 `json:"max_service_accounts,omitempty" tfsdk:"max_service_accounts"`
+
+	MembershipReviewEnabled *bool `json:"membership_review_enabled,omitempty" tfsdk:"membership_review_enabled"`
 
 	Name *string `json:"name" tfsdk:"name"`
 

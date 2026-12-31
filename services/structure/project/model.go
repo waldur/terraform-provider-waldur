@@ -283,6 +283,7 @@ type StructureProjectModel struct {
 	Customer                             types.String      `tfsdk:"customer"`
 	CustomerDisplayBillingInfoInProjects types.Bool        `tfsdk:"customer_display_billing_info_in_projects"`
 	CustomerGracePeriodDays              types.Int64       `tfsdk:"customer_grace_period_days"`
+	CustomerMembershipReviewEnabled      types.Bool        `tfsdk:"customer_membership_review_enabled"`
 	CustomerProjectBillingVisibility     types.String      `tfsdk:"customer_project_billing_visibility"`
 	CustomerSlug                         types.String      `tfsdk:"customer_slug"`
 	Description                          types.String      `tfsdk:"description"`
@@ -299,6 +300,7 @@ type StructureProjectModel struct {
 	Kind                                 types.String      `tfsdk:"kind"`
 	MarketplaceResourceCount             types.Map         `tfsdk:"marketplace_resource_count"`
 	MaxServiceAccounts                   types.Int64       `tfsdk:"max_service_accounts"`
+	MembershipReviewEnabled              types.Bool        `tfsdk:"membership_review_enabled"`
 	Name                                 types.String      `tfsdk:"name"`
 	OecdFos2007Code                      types.String      `tfsdk:"oecd_fos_2007_code"`
 	OecdFos2007Label                     types.String      `tfsdk:"oecd_fos_2007_label"`
@@ -372,6 +374,8 @@ func (model *StructureProjectModel) CopyFrom(ctx context.Context, apiResp Struct
 
 	model.CustomerGracePeriodDays = types.Int64PointerValue(apiResp.CustomerGracePeriodDays)
 
+	model.CustomerMembershipReviewEnabled = types.BoolPointerValue(apiResp.CustomerMembershipReviewEnabled)
+
 	model.CustomerProjectBillingVisibility = common.StringPointerValue(apiResp.CustomerProjectBillingVisibility)
 
 	model.CustomerSlug = common.StringPointerValue(apiResp.CustomerSlug)
@@ -411,6 +415,8 @@ func (model *StructureProjectModel) CopyFrom(ctx context.Context, apiResp Struct
 	}
 
 	model.MaxServiceAccounts = types.Int64PointerValue(apiResp.MaxServiceAccounts)
+
+	model.MembershipReviewEnabled = types.BoolPointerValue(apiResp.MembershipReviewEnabled)
 
 	model.Name = common.StringPointerValue(apiResp.Name)
 

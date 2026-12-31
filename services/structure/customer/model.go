@@ -233,6 +233,9 @@ type StructureCustomerModel struct {
 	Latitude                           types.Float64     `tfsdk:"latitude"`
 	Longitude                          types.Float64     `tfsdk:"longitude"`
 	MaxServiceAccounts                 types.Int64       `tfsdk:"max_service_accounts"`
+	MembershipReviewEmails             types.Bool        `tfsdk:"membership_review_emails"`
+	MembershipReviewEnabled            types.Bool        `tfsdk:"membership_review_enabled"`
+	MembershipReviewPopup              types.Bool        `tfsdk:"membership_review_popup"`
 	Name                               types.String      `tfsdk:"name"`
 	NativeName                         types.String      `tfsdk:"native_name"`
 	NotificationEmails                 types.String      `tfsdk:"notification_emails"`
@@ -367,6 +370,12 @@ func (model *StructureCustomerModel) CopyFrom(ctx context.Context, apiResp Struc
 	model.Longitude = types.Float64PointerValue(apiResp.Longitude.Float64Ptr())
 
 	model.MaxServiceAccounts = types.Int64PointerValue(apiResp.MaxServiceAccounts)
+
+	model.MembershipReviewEmails = types.BoolPointerValue(apiResp.MembershipReviewEmails)
+
+	model.MembershipReviewEnabled = types.BoolPointerValue(apiResp.MembershipReviewEnabled)
+
+	model.MembershipReviewPopup = types.BoolPointerValue(apiResp.MembershipReviewPopup)
 
 	model.Name = common.StringPointerValue(apiResp.Name)
 

@@ -63,6 +63,9 @@ Structure Customer data source - lookup by name or UUID
 - `latitude` (Number) Latitude
 - `longitude` (Number) Longitude
 - `max_service_accounts` (Number) Maximum number of service accounts allowed
+- `membership_review_emails` (Boolean) Email reviewers when a membership review is due and when it is overdue.
+- `membership_review_enabled` (Boolean) Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.
+- `membership_review_popup` (Boolean) Show a due membership review as a pop-up when a reviewer opens the project, once per session.
 - `name` (String) Name
 - `native_name` (String) Native Name
 - `notification_emails` (String) Comma-separated list of notification email addresses
