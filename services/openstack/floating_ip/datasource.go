@@ -51,6 +51,10 @@ func (d *OpenstackFloatingIpDataSource) Schema(ctx context.Context, req datasour
 				Computed: true, MarkdownDescription: "Customer"},
 			"description": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Description"},
+			"dns_domain": schema.StringAttribute{
+				Computed: true, MarkdownDescription: "Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set when the floating IP is created."},
+			"dns_name": schema.StringAttribute{
+				Computed: true, MarkdownDescription: "Host label Neutron publishes the address under, in the zone named dns_domain. Set when the floating IP is created."},
 			"error_message": schema.StringAttribute{
 				Computed: true, MarkdownDescription: "Error Message"},
 			"external_address": schema.StringAttribute{

@@ -588,6 +588,8 @@ type MarketplaceOfferingPluginOptionsResponse struct {
 
 	DisplayPrepaidLimitsAsTotal *bool `json:"display_prepaid_limits_as_total,omitempty" tfsdk:"display_prepaid_limits_as_total"`
 
+	DnsEnabled *bool `json:"dns_enabled,omitempty" tfsdk:"dns_enabled"`
+
 	EmitDisplayName *bool `json:"emit_display_name,omitempty" tfsdk:"emit_display_name"`
 
 	EmitWaldurUsername *bool `json:"emit_waldur_username,omitempty" tfsdk:"emit_waldur_username"`

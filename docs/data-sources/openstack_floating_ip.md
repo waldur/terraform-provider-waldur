@@ -27,6 +27,8 @@ Openstack Floating Ip data source - lookup by name or UUID
 - `backend_network_id` (String) ID of network in OpenStack where this floating IP is allocated
 - `customer` (String) Customer
 - `description` (String) Description
+- `dns_domain` (String) Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set when the floating IP is created.
+- `dns_name` (String) Host label Neutron publishes the address under, in the zone named dns_domain. Set when the floating IP is created.
 - `error_message` (String) Error Message
 - `external_address` (String) Optional address that maps to floating IP's address in external networks
 - `instance_url` (String) Instance Url

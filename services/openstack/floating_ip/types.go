@@ -5,6 +5,10 @@ import (
 )
 
 type OpenstackFloatingIpCreateRequest struct {
+	DnsDomain *string `json:"dns_domain,omitempty" tfsdk:"dns_domain"`
+
+	DnsName *string `json:"dns_name,omitempty" tfsdk:"dns_name"`
+
 	Router *string `json:"router,omitempty" tfsdk:"router"`
 }
 
@@ -24,6 +28,10 @@ type OpenstackFloatingIpResponse struct {
 	Customer *string `json:"customer,omitempty" tfsdk:"customer"`
 
 	Description *string `json:"description,omitempty" tfsdk:"description"`
+
+	DnsDomain *string `json:"dns_domain,omitempty" tfsdk:"dns_domain"`
+
+	DnsName *string `json:"dns_name,omitempty" tfsdk:"dns_name"`
 
 	ErrorMessage *string `json:"error_message,omitempty" tfsdk:"error_message"`
 

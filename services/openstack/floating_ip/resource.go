@@ -83,6 +83,22 @@ func (r *OpenstackFloatingIpResource) Schema(ctx context.Context, req resource.S
 
 					stringplanmodifier.UseStateForUnknown(),
 				}, MarkdownDescription: "Description"},
+			"dns_domain": schema.StringAttribute{
+				Optional: true,
+				Computed: true,
+				PlanModifiers: []planmodifier.String{
+
+					stringplanmodifier.RequiresReplace(),
+					stringplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set when the floating IP is created."},
+			"dns_name": schema.StringAttribute{
+				Optional: true,
+				Computed: true,
+				PlanModifiers: []planmodifier.String{
+
+					stringplanmodifier.RequiresReplace(),
+					stringplanmodifier.UseStateForUnknown(),
+				}, MarkdownDescription: "Host label Neutron publishes the address under, in the zone named dns_domain. Set when the floating IP is created."},
 			"error_message": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
@@ -247,6 +263,14 @@ func (r *OpenstackFloatingIpResource) Create(ctx context.Context, req resource.C
 	}
 
 	requestBody := OpenstackFloatingIpCreateRequest{}
+	if !data.DnsDomain.IsNull() && !data.DnsDomain.IsUnknown() {
+
+		requestBody.DnsDomain = data.DnsDomain.ValueStringPointer()
+	}
+	if !data.DnsName.IsNull() && !data.DnsName.IsUnknown() {
+
+		requestBody.DnsName = data.DnsName.ValueStringPointer()
+	}
 	if !data.Router.IsNull() && !data.Router.IsUnknown() {
 
 		requestBody.Router = data.Router.ValueStringPointer()

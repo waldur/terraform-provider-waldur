@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-02
+
+### Added
+
+- `marketplace_offering`: new attribute `plugin_options.dns_enabled`
+- `openstack_floating_ip`: new attribute `dns_domain`
+- `openstack_floating_ip`: new attribute `dns_name`
+
 ## 2026-12-31
 
 ### Added

@@ -2111,6 +2111,13 @@
               "computed": true
             },
             {
+              "name": "dns_enabled",
+              "type": "types.Bool",
+              "required": false,
+              "optional": false,
+              "computed": true
+            },
+            {
               "name": "emit_display_name",
               "type": "types.Bool",
               "required": false,
@@ -6818,6 +6825,20 @@
           "type": "types.String",
           "required": false,
           "optional": false,
+          "computed": true
+        },
+        {
+          "name": "dns_domain",
+          "type": "types.String",
+          "required": false,
+          "optional": true,
+          "computed": true
+        },
+        {
+          "name": "dns_name",
+          "type": "types.String",
+          "required": false,
+          "optional": true,
           "computed": true
         },
         {

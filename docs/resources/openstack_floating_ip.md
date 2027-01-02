@@ -40,6 +40,8 @@ resource "waldur_openstack_floating_ip" "example" {
 
 ### Optional
 
+- `dns_domain` (String) Designate zone, with its trailing dot, in which Neutron publishes dns_name. Set when the floating IP is created.
+- `dns_name` (String) Host label Neutron publishes the address under, in the zone named dns_domain. Set when the floating IP is created.
 - `router` (String) Optional router to use for external network detection
 - `timeouts` (Block, Optional) (see [below for nested schema](#nestedblock--timeouts))
 

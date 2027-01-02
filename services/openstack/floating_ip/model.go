@@ -158,6 +158,8 @@ type OpenstackFloatingIpModel struct {
 	BackendNetworkId        types.String `tfsdk:"backend_network_id"`
 	Customer                types.String `tfsdk:"customer"`
 	Description             types.String `tfsdk:"description"`
+	DnsDomain               types.String `tfsdk:"dns_domain"`
+	DnsName                 types.String `tfsdk:"dns_name"`
 	ErrorMessage            types.String `tfsdk:"error_message"`
 	ExternalAddress         types.String `tfsdk:"external_address"`
 	InstanceUrl             types.String `tfsdk:"instance_url"`
@@ -192,6 +194,10 @@ func (model *OpenstackFloatingIpModel) CopyFrom(ctx context.Context, apiResp Ope
 	model.Customer = common.StringPointerValue(apiResp.Customer)
 
 	model.Description = common.StringPointerValue(apiResp.Description)
+
+	model.DnsDomain = common.StringPointerValue(apiResp.DnsDomain)
+
+	model.DnsName = common.StringPointerValue(apiResp.DnsName)
 
 	model.ErrorMessage = common.StringPointerValue(apiResp.ErrorMessage)
 
